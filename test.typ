@@ -12,6 +12,8 @@
 
 = Introduction <intro>
 Some text with math $x^2$ and a citation @key.
+
 $ integral_0^1 x dif x = 1/2 $
+
 #figure(rect(width: 4cm, height: 2cm), caption: [A box.]) <fig:box>
 See @fig:box and @intro.
