@@ -1,1 +1,1 @@
-# set document(title:Breighann <3, author: Christopher MacCarthy)
+# set document(title:"Breighann <3", author: "Christopher MacCarthy)
