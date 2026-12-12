@@ -7,7 +7,7 @@
 
 #align(center, text(20pt, weight: "bold")[Report Title])
 #align(center)[Me · #datetime.today().display()]
-#outline()
+\#outline()
 = Introduction <intro>
 Some text with math $x^2$ and a citation @key.
 $ integral_0^1 x dif x = 1/2 $
