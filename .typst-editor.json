@@ -2,6 +2,13 @@
  "app": "typst-editor",
  "version": 1,
  "pinned": [],
- "order": {},
- "times": {}
+ "order": {
+  "test.typ": -1
+ },
+ "times": {
+  "test.typ": [
+   1797093809,
+   1797093809
+  ]
+ }
 }
