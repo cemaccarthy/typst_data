@@ -14,7 +14,7 @@
   width: 23cm,
   height: 15.5cm,
   title: text(fill: rgb("#073A67"), size: 21pt, weight: "bold")[\$3,000 CAD Savings Goal for iPad Pro Set-Up _(iPad Pro M6 (2027)_],
-  xlabel: text(fill: rgb("#6C8361"))[*Month*],
+  xlabel: text(fill: rgb("#6C8361"), size: 21pt)[*Month*],
   ylabel: text(fill: rgb("#6C8361"))[*Savings (\$)*],
   ylim: (0, ceiling),
   xaxis: (ticks: range(1, n + 1).zip(months)),
