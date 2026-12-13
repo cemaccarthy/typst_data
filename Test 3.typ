@@ -3,4 +3,5 @@
 #set par(justify: false)
 
 Align(center)[
-  #test(size: 20pt, weight:"bold")[Breighann is very pretty]]
+  #test(size: 20pt, weight:"bold")[Breighann is very pretty] \
+  ]
