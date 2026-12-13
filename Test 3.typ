@@ -4,4 +4,5 @@
 
 Align(center)[
   #test(size: 20pt, weight:"bold")[Breighann is very pretty] \
-  #v(0.5em) 
+  #v(0.5em)
+  #text(size: 12pt)
