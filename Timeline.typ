@@ -5,3 +5,5 @@
   (date: "Jan 2", desc: "Second event description"),
   (date: "Jan 3", desc: "Third event description"),
 )
+
+#timeline(events)
