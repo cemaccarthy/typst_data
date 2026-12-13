@@ -16,7 +16,8 @@ Forse narrando, et a ciascuna ’l bello \
 Viso adombrava un verde ramicello \
 Ch’i capei d’or cingea, al qual di fuori \
 Et dentro insieme i dua vaghi colori \
-Avolgeva un suave venticello. \
+Avolgeva un suave venticello. 
+
 Et dopo alquanto l’una alle due disse, \
 Com’io udì: — De’ se per adventura \
 Di ciascuna l’amante or qui venisse, \
