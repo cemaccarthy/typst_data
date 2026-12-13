@@ -1,1 +1,1 @@
-#align(center)[7-Hydroxy-]
+#align(center)[Di-Hydro-7-Hydroxy-]
