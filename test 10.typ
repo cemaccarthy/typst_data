@@ -1,1 +1,1 @@
-#align(center)[Dihydro-7-Hydroxy-Mitrigynine]
+#align(center)[Dihydro-7-Hydroxy-Mitragynine]
