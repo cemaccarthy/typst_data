@@ -2,14 +2,14 @@
 #set page(flipped: true, margin: 2cm)
 #set text(size: 16pt)
 
-// ---- Edit only these two lists ----
+
 #let months = ([Dec], [Jan], [Feb], [Mar], [Apr], [May], [Jun])
 #let saved  = (200, 500, 900, 1300, 1800, 2400, 3000)
-// -----------------------------------
+
 
 #let n = months.len()
 #let step = 500
-#let top = calc.ceil(calc.max(..saved) / step) * step
+#let top = calc.ceil(calc.max(..saved) / step) * step + step
 
 #lq.diagram(
   width: 23cm,
