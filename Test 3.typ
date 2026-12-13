@@ -3,4 +3,4 @@
 #set par(justify: false)
 
 Align(center)[
-  #test(size: 20pt, wei]
+  #test(size: 20pt, weight:"bold"]
