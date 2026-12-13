@@ -6,7 +6,8 @@
 
 #month-grid(2026, 12, week-start: "mon")
 
-#let d(n) = datetime(2026, 12, week-start: "mon")
+#let d(n) = datetime(2026, 12, day: "n")
+
 
 #pagebreak()
 
