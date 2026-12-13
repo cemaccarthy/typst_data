@@ -9,7 +9,7 @@
 #align(center, text(17pt, weight: "bold")[Giovanni Boccaccio])
 #pad(y: 2em, align(center, text(20pt, weight: "bold")[I.]))
 
-#align(center + horizon, box(align(left)[
+#align(center, box(align(left)[
     Intorn’ad una fonte, in un pratello \
     Di verdi herbette pieno et di bei fiori, \
     Sedean tre angiolette, i loro amori \
