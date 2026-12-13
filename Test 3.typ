@@ -1,2 +1,2 @@
 #set page(margin: 1cm)
-#set text(fon)
+#set text(size: 9pt)
