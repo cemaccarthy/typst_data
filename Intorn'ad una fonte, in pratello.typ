@@ -4,4 +4,4 @@
   margin: (x: 2cm, y: 2.5cm),
 )
 
-#align(center),#text(30 pt, weight: "bold",)["Caccia e Rime"]
+#align(center)#text(30 pt, weight: "bold",)["Caccia e Rime"]
