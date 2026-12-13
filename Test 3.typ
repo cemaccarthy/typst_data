@@ -1,4 +1,4 @@
-#set page(margin: 1cm)
+#set page(margin: 2.5cm)
 #set text(size: 13pt)
 #set par(justify: false)
 
