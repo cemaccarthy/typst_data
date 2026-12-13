@@ -4,7 +4,7 @@
 
 = December 2026
 
-#month-grid(2026, 12, week-start:)
+#month-grid(2026, 12, week-start: "mon")
 
 #pagebreak()
 
