@@ -8,6 +8,7 @@
   "Timeline.typ": -11,
   "calendar.typ": -5,
   "chem.typ": -6,
+  "line graph.typ": -13,
   "music 2.typ": -9,
   "ocpd.typ": -10,
   "song.typ": -8,
@@ -36,6 +37,10 @@
   "chem.typ": [
    1797136677,
    1797136677
+  ],
+  "line graph.typ": [
+   1797138324,
+   1797138380
   ],
   "music 2.typ": [
    1797137119,
