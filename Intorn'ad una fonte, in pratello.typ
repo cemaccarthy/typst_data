@@ -5,5 +5,6 @@
 )
 
 #align(center, text(35pt, weight: "bold")[Caccia e Rime])
-#align(center, text(20pt, weight: "bold")[Giovanni Boccaccio])
-#pad(y: 3em, align(center, text(20pt, weight: "bold")[I.]))
+#align(center, text(17pt, weight: "bold")[Giovanni Boccaccio])
+#pad(y: 2em, align(center, text(20pt, weight: "bold")[I.]))
+
