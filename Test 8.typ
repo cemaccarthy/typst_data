@@ -1,5 +1,12 @@
-#set text(font: "Comfortaa", size: 12pt)
-#set page(paper: "a4", margin: 2.5cm)
+#import "@preview/syntree:0.3.0": listtree
 
-= Set Theory
-A _set_ is a collection of objects, considered as a single object. 
+#listtree[
+  - S
+    - NP
+      - This
+    - VP
+      - V
+        - is
+      - NP
+        - a wug
+]. 
