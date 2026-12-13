@@ -1,6 +1,6 @@
 #import "@preview/molchemist:0.1.6": *
 
 #render-smiles(
-  "CC(=O)NCCC1=CNC2=C1C=C(C=C2)OC",
+  "C[C@@H](CC1=CC=CC=C1)N",
   abbreviate: true,
 )
