@@ -1,5 +1,5 @@
 #set text(font: "Mate", size: 16pt, lang: "it", fill: black)
-#set par(hanging-indent: 2em, leading: 2em, spacing:1em)
+#set par(hanging-indent: 2em)
 #set page(
   paper: "us-letter",                 
   margin: (x: 2cm, y: 2.5cm),
