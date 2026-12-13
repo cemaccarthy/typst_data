@@ -1,5 +1,5 @@
 #set page(margin: 2cm, numbering: none)
-#set text(size: 14pt)
+#set text(font: "Questrial", size: 14pt)
 
 // ---- Edit only these two lists ----
 #let months = ([Dec], [Jan], [Feb], [Mar], [Apr], [May], [Jun])
