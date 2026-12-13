@@ -4,7 +4,7 @@
 
 // ---- Edit only these two lists ----
 #let months = ([Dec], [Jan], [Feb], [Mar], [Apr], [May], [Jun])
-#let saved  = (200, 500, 900, 1300, 1700, 2100, 2500)
+#let saved  = (200, 500, 900, 1300, 1800, 2100, 2500)
 // -----------------------------------
 
 #let n = months.len()
