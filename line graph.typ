@@ -7,7 +7,10 @@
 
 
 #lq.diagram(
-  title: [Saving for iPad Air M5 (2027)],
-  xlabel: [Month], ylabel: [km],
-  lq.plot((December, 2, 3, 4), (12, 18, 15, 22)),
+  width: 12cm,
+  title: [My savings],
+  xlabel: [Month], ylabel: [Savings (\$)],
+  xaxis: (ticks: range(1, 8).zip(months)),
+  yaxis: (ticks: range(0, 2501, 500).map(v => (v, [\$#v]))),
+  lq.plot(range(1, 8), saved, mark: "o"),
 )
