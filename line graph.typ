@@ -1,17 +1,19 @@
 #import "@preview/lilaq:0.6.0" as lq
-#set page(flipped: true)
+#set page(flipped: true, margin: 2cm)
 #set text(size: 16pt)
 
+// ---- Edit only these two lists ----
 #let months = ([Dec], [Jan], [Feb], [Mar], [Apr], [May], [Jun])
-#let saved  = (200, 600, 1000, 1400, 1800, 2000, 2400)
+#let saved  = (200, 600, 1000, 1400, 1800, 200, 2400)
+// -----------------------------------
 
 #let n = months.len()
 #let step = 500
 #let top = calc.ceil(calc.max(..saved) / step) * step
 
 #lq.diagram(
-  width: 100%,
-  height: 100%,
+  width: 23cm,
+  height: 15.5cm,
   title: [My savings],
   xlabel: [Month],
   ylabel: [Savings (\$)],
