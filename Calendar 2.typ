@@ -2,7 +2,7 @@
 
 #set page(paper: "a4")
 
-= June 2026
+= December 2026
 
 #month-grid(2026, 6)
 
