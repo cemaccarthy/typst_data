@@ -21,6 +21,6 @@
   xaxis: (ticks: range(1, n + 1).zip(months)),
   yaxis: (ticks: range(0, ceiling + 1, step: step).map(v => (v, [\$#v]))),
   legend: (position: left + top),
-  lq.plot(range(1, n + 1), saved, mark: "o", stroke: 3.5pt, mark-size: 10pt, label: [Total saved], color: rgb("#616C83")),
-lq.plot(range(1, n + 1), added, mark: "s", stroke: 3.5pt, mark-size: 10pt, label: [Added this month], color: rgb("#83616C")),
+  lq.plot(range(1, n + 1), saved, mark: "o", stroke: 3.5pt, mark-size: 10pt, label: [Total Saved So Far], color: rgb("#616C83")),
+lq.plot(range(1, n + 1), added, mark: "s", stroke: 3.5pt, mark-size: 10pt, label: [Amount Added This Month to Savings], color: rgb("#83616C")),
 )
