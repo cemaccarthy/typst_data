@@ -1,6 +1,5 @@
 #import "@preview/syntree:0.3.1": listtree
 #import "@preview/larrow:1.1.0": label-arrow
-#set page(height: 10cm)
 
 #listtree[
   - TP
