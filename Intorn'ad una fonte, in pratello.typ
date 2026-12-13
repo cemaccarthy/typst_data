@@ -4,6 +4,6 @@
   margin: (x: 2cm, y: 2.5cm),
 )
 
-#align(center, text(30pt, weight: "bold")[Caccia e Rime])
-#align(center, text(20pt, weight: "bold")[Giovanni Boccaccio])
+#align(center, text(35pt, weight: "bold")[Caccia e Rime])
+#pad(y: 3em, align(center, text(20pt, weight: "bold")[Giovanni Boccaccio])
 #pad(y: 3em, align(center, text(20pt, weight: "bold")[I.]))
