@@ -6,6 +6,7 @@
   "Test 3.typ": -3,
   "calendar.typ": -5,
   "chem.typ": -6,
+  "song.typ": -8,
   "syntax tree.typ": -4,
   "test 2.typ": -2,
   "test 4.typ": -7,
@@ -23,6 +24,10 @@
   "chem.typ": [
    1797136677,
    1797136677
+  ],
+  "song.typ": [
+   1797136908,
+   1797136909
   ],
   "syntax tree.typ": [
    1797135918,
