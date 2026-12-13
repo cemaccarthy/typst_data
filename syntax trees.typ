@@ -1,10 +1,20 @@
-#import "@preview/syntree:0.3.1": syntree
+#import "@preview/syntree:0.3.1": listtree
+#import "@preview/larrow:1.1.0": label-arrow
 
-#syntree(
-  nonterminal: (style: "italic"),
-  terminal: (fill: blue),
-  child-spacing: 3em, // default: 1em
-  layer-spacing: 2em, // default: 2.3em
-)[
-  [S [NP This] [VP [V is] [^NP a wug]]]
+#listtree[
+  - TP
+    - ^NP
+      - les feuilles
+    - T'
+      - T
+        - tombaient <t-end>
+      - VP#sub[main]
+        - V'
+          - ^AdvP
+            - toujours
+          - V'
+            - #strike[V]
+              - #strike[tombaient] <t-start>
 ]
+#label-arrow(<t-start>, <t-end>, bend: -100,
+  from-offset: (-5pt, -5pt), to-offset: (20pt, -15pt))
