@@ -4,6 +4,7 @@
  "pinned": [],
  "order": {
   "Calendar 2.typ": -12,
+  "Table.typ": -14,
   "Test 3.typ": -3,
   "Timeline.typ": -11,
   "calendar.typ": -5,
@@ -21,6 +22,10 @@
   "Calendar 2.typ": [
    1797137714,
    1797138185
+  ],
+  "Table.typ": [
+   1797141224,
+   1797141225
   ],
   "Test 3.typ": [
    1797135271,
