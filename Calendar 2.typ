@@ -4,21 +4,13 @@
 
 = December 2026
 
-#month-grid(2026, 6)
+#month-grid(2026, 12)
 
 #pagebreak()
 
-= February 2024 (leap day)
+= Janurary 2027
 
-#month-grid(2024, 2)
-
-#pagebreak()
-
-= Sunday-first, smaller cells
-
-#month-grid(2026, 1, week-start: "sun", cell-height: 1.8cm, cell-width: 2.5cm)
-
-#pagebreak()
+#month-grid(2027, 1)
 
 = Custom cell content (datetime callback)
 
