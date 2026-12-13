@@ -2,5 +2,6 @@
 #set page(
   paper: "us-letter",                 
   margin: (x: 2cm, y: 2.5cm),
+)
 
-align(centre)[Intorn'ad una fonte, ]
+#align(center)[Caccia e Rime]
