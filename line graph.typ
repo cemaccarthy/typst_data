@@ -1,5 +1,5 @@
 #import "@preview/lilaq:0.6.0" as lq
-#set page(flipped: true, margin: 2cm, numbering: none)
+#set page(flipped: true, margin: 3.5cm, numbering: none)
 #set text(font: "DejaVu Sans Mono", size: 14pt)
 
 #let months = ([Dec], [Jan], [Feb], [Mar], [Apr], [May], [Jun])
