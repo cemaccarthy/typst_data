@@ -2,6 +2,4 @@
 
 #show: ransom-note.with(title: "A Polite Demand", seed: 7)
 
-= Bil
-
-Leave one espresso under the third bench. Tell *no one*.
+= Bill Amos, We have your metformin
