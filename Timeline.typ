@@ -1,9 +1,9 @@
 #import "@preview/zeitline:0.1.1": timeline
 
 #let events = (
-  (date: "Nov ", desc: "First event description"),
-  (date: "Jan 2", desc: "Second event description"),
-  (date: "Jan 3", desc: "Third event description"),
+  (date: "Dec 2", desc: "First Dr. Jalal Appointment"),
+  (date: "Dec 12", desc: "First Dexedrine IR Refil"),
+  (date: "Dec 16", desc: "Second Dexedr"),
 )
 
 #timeline(events)
