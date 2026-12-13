@@ -1,4 +1,4 @@
-#import "synkit/lib.typ": *
+#import "@preview/synkit:0.3.0": *
 
 #tree(
   "[ CP [] [ C' [ C Ø_{\[+Q\]+T+Mangez} ] [ TP [ DP vous ] [ T' [ T *t*_i ] [ VP [ *t*_{DP} ] [ V' [V *t*_i ] [DP des pommes] ] ]  ] ] ] ]",
