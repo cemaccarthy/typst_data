@@ -1,6 +1,6 @@
 #import "@preview/lilaq:0.6.0" as lq
 #set page(flipped: true, margin: 1cm, numbering: none, footer: none)
-#set text(font: "Comfortaa", size: 14pt)
+#set text(font: "Questrial", size: 14pt)
 #show: lq.set-spine(stroke: 1.2pt)
 
 #let months = ([Dec], [Jan], [Feb], [Mar], [Apr], [May], [Jun])
