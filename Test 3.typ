@@ -1,0 +1,1 @@
+# set page(margin: 1cm)
