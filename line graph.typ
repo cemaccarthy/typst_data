@@ -1,9 +1,7 @@
 #import "@preview/lilaq:0.6.0" as lq
 
-// ---- Edit only these two lists ----
 #let months = ([Dec], [Jan], [Feb], [Mar], [Apr], [May], [Jun])
 #let saved  = (200, 600, 1000, 1400, 1800, 2000, 2400)
-// -----------------------------------
 
 #let n = months.len()
 #let step = 500
