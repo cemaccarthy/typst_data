@@ -22,4 +22,4 @@ Com’io udì: — De’ se per adventura10
 Di ciascuna l’amante or qui venisse,
 Fuggiremo noi quinci per paura? — .
 A cui le due risposer: — Chi fuggisse,
-Poco savia saria co’ tal ventura! —
+Poco savia saria co’ tal ventura! —.
