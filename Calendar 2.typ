@@ -6,12 +6,16 @@
 
 #month-grid(2026, 12, week-start: "mon")
 
-#let d(n) = datetime(2026, 12, day: "n")
-#month-grid(2026, 12, events: (
-  (d(5),  [5k run]),
-  (d(19), [Long run]),
-  (d(25), [*Christmas*]),
-))
+#let notes = (
+  "5":  [5k run],
+  "12": [Rest ☕],
+  "19": [Long run \ 20 km],
+)
+
+#month-grid(2026, 12, cell-content: date => [
+  *#date.day()* \
+  #notes.at(str(date.day()), default: [])
+])
 
 #pagebreak()
 
