@@ -13,7 +13,7 @@
 #lq.diagram(
   width: 23cm,
   height: 15.5cm,
-  title: text(fill: red.darken(40%))[\$3,000 CAD Savings Goal for iPad Pro Set-Up _(iPad Pro M6 (2027)_],
+  title: text(fill: rgb("#8b0000"), size: 24pt, weight: "bold")[\$3,000 CAD Savings Goal for iPad Pro Set-Up _(iPad Pro M6 (2027)_],
   xlabel: [*Month*],
   ylabel: [*Savings (\$)*],
   ylim: (0, ceiling),
