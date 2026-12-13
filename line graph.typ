@@ -1,6 +1,6 @@
 #import "@preview/lilaq:0.6.0" as lq
 #set page(flipped: true, margin: 2cm, numbering: none)
-#set text(font: "Roboto", size: 16pt)
+#set text(font: "New Computer Modern", size: 16pt)
 
 #let months = ([Dec], [Jan], [Feb], [Mar], [Apr], [May], [Jun])
 #let saved  = (200, 500, 900, 1300, 1800, 2400, 3000)
