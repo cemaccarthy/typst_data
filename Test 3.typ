@@ -1,11 +1,11 @@
 #set page(margin: 1cm)
-#set text(size: 9pt)
+#set text(size: 13pt)
 #set par(justify: false)
 
 #align(center)[
-  #text(size: 30pt, weight:"bold")[Breighann is Very Pretty] \
+  #text(size: 25pt, weight:"bold")[Breighann is Very Pretty] \
   #v(0.5em)]
 
 == Introduction
 
-Breighann Jones is a very Pretty
+Breighann Jones is a very pretty girl. 
