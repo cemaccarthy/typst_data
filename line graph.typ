@@ -13,7 +13,7 @@
 #lq.diagram(
   width: 23cm,
   height: 15.5cm,
-  title: [My savings],
+  title: [My],
   xlabel: [Month],
   ylabel: [Savings (\$)],
   ylim: (0, ceiling),
