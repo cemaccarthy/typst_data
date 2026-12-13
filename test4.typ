@@ -1,27 +1,13 @@
-#import "@preview/luzid-checkbox:0.2.0": luzid
-
-#show: luzid
-
-- [ ] task
-- [x] done
-- [>] rescheduled
-- [<] scheduled
-- [!] important
-- [-] cancelled
-- [/] progress
-- [?] question
-- [\*] star
-- [n] note
-- [l] location
-- [i] information
-- [I] idea
-- [S] amount
-- [p] pro
-- [c] contra
-- [b] bookmark
-- [\"] quote
-- [u] up
-- [d] down
-- [w] win
-- [k] key
-- [f] fire
+#import "@preview/typsidian:0.0.3": *
+#show: typsidian.with(
+  theme: "light",
+  title: "My Document",
+  course: "My Course",
+  show-index: true,
+  index-entry-list: (
+    (
+      key: "example",
+      short: "An example index entry"
+    ),
+  )
+)
