@@ -1,0 +1,1 @@
+#align(center)[7-Hydroxy-]
