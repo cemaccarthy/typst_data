@@ -13,7 +13,7 @@
 #lq.diagram(
   width: 23cm,
   height: 15.5cm,
-  title: #[#set text:(red)*\$3,000 CAD Savings Goal for New iPad Set-Up*],
+  title: [*\$3,000 CAD Savings Goal for New iPad Set-Up*],
   xlabel: [*Month*],
   ylabel: [*Savings (\$)*],
   ylim: (0, ceiling),
