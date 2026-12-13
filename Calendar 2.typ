@@ -10,7 +10,7 @@
 
 = Janurary 2027
 
-#month-grid(2027, 1)
+#month-grid(2027, 1, week-start: "mon")
 
 = Custom cell content (datetime callback)
 
