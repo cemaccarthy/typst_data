@@ -4,8 +4,6 @@
 
 = December 2026
 
-#month-grid(2026, 12, week-start: "mon")
-
 #let notes = (
   "5":  [5k run],
   "12": [Rest ☕],
