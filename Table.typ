@@ -1,8 +1,19 @@
+#set page(margin: 2cm, numbering: none)
+#set text(size: 14pt)
+
+// ---- Edit only these two lists ----
+#let months = ([Dec], [Jan], [Feb], [Mar], [Apr], [May], [Jun])
+#let saved  = (200, 500, 900, 1300, 1800, 2400, 3000)
+// -----------------------------------
+
+#let n = months.len()
+#let added = range(n).map(i => if i == 0 { saved.at(0) } else { saved.at(i) - saved.at(i - 1) })
+
 #align(center)[
   #text(fill: rgb("#8b0000"), size: 24pt, weight: "bold")[Savings by month]
   #v(1em)
   #table(
-    columns: (5cm, 6.5cm, 6.5cm),
+    columns: (4cm, 5.5cm, 5.5cm),
     inset: 10pt,
     align: (left, right, right),
     stroke: 1pt,
