@@ -5,6 +5,7 @@
  "order": {
   "Test 3.typ": -3,
   "calendar.typ": -5,
+  "chem.typ": -6,
   "syntax tree.typ": -4,
   "test 2.typ": -2,
   "test.typ": -1
@@ -17,6 +18,10 @@
   "calendar.typ": [
    1797136355,
    1797136356
+  ],
+  "chem.typ": [
+   1797136677,
+   1797136677
   ],
   "syntax tree.typ": [
    1797135918,
