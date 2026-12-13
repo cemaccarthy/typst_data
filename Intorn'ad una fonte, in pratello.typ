@@ -2,9 +2,5 @@
 #set page(
   paper: "us-letter",                 
   margin: (x: 2cm, y: 2.5cm),
-  numbering: "1",              
-  number-align: center,
-  header: [Hi],
-  columns: 1,
-  flipped: false,
-)
+
+align(centre)[In]
