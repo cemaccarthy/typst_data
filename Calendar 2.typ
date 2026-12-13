@@ -7,7 +7,11 @@
 #month-grid(2026, 12, week-start: "mon")
 
 #let d(n) = datetime(2026, 12, day: "n")
-
+#month-grid(2026, 12, events: (
+  (d(5),  [5k run]),
+  (d(19), [Long run]),
+  (d(25), [*Christmas*]),
+))
 
 #pagebreak()
 
