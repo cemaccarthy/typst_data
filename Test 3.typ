@@ -3,5 +3,9 @@
 #set par(justify: false)
 
 #align(center)[
-  #text(size: 20pt, weight:"bold")[Breighann is Very Pretty] \
+  #text(size: 30pt, weight:"bold")[Breighann is Very Pretty] \
   #v(0.5em)]
+
+== Introduction
+
+Breighann Jones is a very Pretty
