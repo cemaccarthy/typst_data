@@ -15,7 +15,7 @@
   height: 15.5cm,
   title: [*\$3,000 CAD Savings Goal for New iPad Set-Up*],
   xlabel: [*Month*],
-  ylabel: [*Savings (\$)],
+  ylabel: [*Savings (\$)*],
   ylim: (0, ceiling),
   xaxis: (ticks: range(1, n + 1).zip(months)),
   yaxis: (ticks: range(0, ceiling + 1, step: step).map(v => (v, [\$#v]))),
