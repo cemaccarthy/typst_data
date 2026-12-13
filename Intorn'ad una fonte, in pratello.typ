@@ -4,4 +4,4 @@
   margin: (x: 2cm, y: 2.5cm),
 )
 
-#align(center)[Caccia e Rime]
+#align(center)#text([Caccia e Rime]
