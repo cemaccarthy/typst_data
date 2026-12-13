@@ -21,6 +21,7 @@
   "syntax trees.typ": -15,
   "test 2.typ": -2,
   "test 4.typ": -7,
+  "test 9.typ": -20,
   "test.typ": -1
  },
  "times": {
@@ -95,6 +96,10 @@
   "test 4.typ": [
    1797136726,
    1797136796
+  ],
+  "test 9.typ": [
+   1797168278,
+   1797168279
   ],
   "test.typ": [
    1797093809,
