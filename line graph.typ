@@ -2,14 +2,13 @@
 #set page(flipped: true, margin: 2cm)
 #set text(size: 16pt)
 
-
 #let months = ([Dec], [Jan], [Feb], [Mar], [Apr], [May], [Jun])
 #let saved  = (200, 500, 900, 1300, 1800, 2400, 3000)
 
-
 #let n = months.len()
+#let added = range(n).map(i => if i == 0 { saved.at(0) } else { saved.at(i) - saved.at(i - 1) })
 #let step = 500
-#let top = calc.ceil(calc.max(..saved) / step) * step + step
+#let ceiling = calc.ceil(calc.max(..saved) / step) * step + step
 
 #lq.diagram(
   width: 23cm,
@@ -17,8 +16,10 @@
   title: [My savings],
   xlabel: [Month],
   ylabel: [Savings (\$)],
-  ylim: (0, top),
+  ylim: (0, ceiling),
   xaxis: (ticks: range(1, n + 1).zip(months)),
-  yaxis: (ticks: range(0, top + 1, step: step).map(v => (v, [\$#v]))),
-  lq.plot(range(1, n + 1), saved, mark: "o", stroke: 2pt, mark-size: 8pt),
+  yaxis: (ticks: range(0, ceiling + 1, step: step).map(v => (v, [\$#v]))),
+  legend: (position: left + top),
+  lq.plot(range(1, n + 1), saved, mark: "o", stroke: 2pt, mark-size: 8pt, label: [Total saved]),
+  lq.plot(range(1, n + 1), added, mark: "s", stroke: 2pt, mark-size: 8pt, label: [Added this month]),
 )
