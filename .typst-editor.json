@@ -8,6 +8,7 @@
   "chem.typ": -6,
   "syntax tree.typ": -4,
   "test 2.typ": -2,
+  "test 4.typ": -7,
   "test.typ": -1
  },
  "times": {
@@ -30,6 +31,10 @@
   "test 2.typ": [
    1797124491,
    1797124509
+  ],
+  "test 4.typ": [
+   1797136726,
+   1797136726
   ],
   "test.typ": [
    1797093809,

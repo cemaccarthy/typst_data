@@ -1,0 +1,4 @@
+#render-smiles(
+  "CC(=O)NCCC1=CNC2=C1C=C(C=C2)OC",
+  abbreviate: true,
+)
