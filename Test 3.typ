@@ -1,2 +1,2 @@
 #set page(margin: 1cm)
-#set text
+#set text(font:)
