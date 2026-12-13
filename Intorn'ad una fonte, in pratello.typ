@@ -3,4 +3,4 @@
   paper: "us-letter",                 
   margin: (x: 2cm, y: 2.5cm),
 
-align(centre)[In]
+align(centre)[Intorn'ad una fonte, ]
