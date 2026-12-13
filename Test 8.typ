@@ -1,4 +1,4 @@
-#set text(font: "Comfortaa", size: 14pt)
+#set text(font: "Comfortaa", size: 12pt)
 #set page(paper: "a4", margin: 2.5cm)
 
 = Set Theory
