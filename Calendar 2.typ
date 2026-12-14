@@ -26,7 +26,7 @@
 #let rotation = ("KB-S&C", "KB-cond", "Cardio", "Gym", "Hyrox", "rest", "rest")
 
 #month-grid(2026, 6, cell-height: 2.2cm, cell-content: date => [
-  #text(8pt, weight: "bold")[#date.day()]
+  #text(8pt)[#date.day()]
   #v(2pt)
   #text(7pt, fill: luma(120))[#rotation.at(date.weekday() - 1)]
 ])
