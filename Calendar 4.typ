@@ -87,12 +87,12 @@
 //  (These are examples: replace them with your own.)
 #let cal-events = (
   "1":  holiday[New Year's Day],
-  "7":  todo[Pick-up Dextroamphetamine ER & Escitalopram Prescriptions],
   "9":  todo[Pick-up Dextroamphetamine IR Prescription],
   "13": event(time: "2 PM")[Dr. Jalal Appointment (Psychiatrist)],
   "14": (
     holiday[Valentine's Day],
     event[Date with Bri],
+    todo[Pick-up Dextroamphetamine ER & Escitalopram Prescriptions],
   ),
   "18": holiday[Martin Luther King Jr. Day],
   "21": todo[Pick-up Dextroamphetamine ER & Escitalopram Prescriptions],
