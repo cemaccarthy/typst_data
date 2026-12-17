@@ -63,7 +63,10 @@
     todo("Set monthly goals"),
     todo("Rest & reading"),
   ),
-  ""
+  "14": (
+    holiday("Valentines Day"),
+    event("Date with Bri"),
+  ),
 )
 
 // ── 6. HEADER ──────────────────────────────────────────────
