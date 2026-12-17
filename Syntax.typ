@@ -1,7 +1,7 @@
 #set page(
   paper: "us-letter",
   header: align(left)[
-    A Header
+    Using the Typeset "Typset"
   ],
   numbering: "1",
 )
@@ -12,5 +12,5 @@
 )
 
 #title[
-  How to Write Using the Typset ""
+  How to Write Using the Typset "Typst"
 ]
