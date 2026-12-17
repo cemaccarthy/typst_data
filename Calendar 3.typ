@@ -2,7 +2,7 @@
 #set page(
   paper: "us-letter",
   flipped: true,        // Landscape fits 7 writable columns much better
-  margin: (x: 0.8cm, y: 1.5cm),
+  margin: (x: 0.8cm, y: 3cm),
 )
 
 // ── 2. TYPOGRAPHY ──────────────────────────────────────────
