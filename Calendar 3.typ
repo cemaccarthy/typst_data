@@ -71,6 +71,9 @@
     holiday("Valentines Day"),
     event("Date with Bri"),
   ),
+  "21": (
+    todo("Pick-up Dextroamphetamine ER & Escitalopram Prescriptions")
+  )
 )
 
 // ── 6. HEADER ──────────────────────────────────────────────
