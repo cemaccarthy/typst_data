@@ -44,7 +44,7 @@ Now we'll add a a numbered list to our document. For each item of the list, we t
 + this is our last entry
 ```
 
-which will render as:
+_which will render as:_
 
 #box(stroke: 0.7pt, inset: 7pt)[
   + this is the first entry within our list
