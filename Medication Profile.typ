@@ -1,8 +1,8 @@
 // ============================================================================
 //  MEDICATION PROFILE POSTER — companion to the monthly calendar
-//  Font: Space Mono (Regular + Bold)        Page: Tabloid 11 × 17 in, portrait
+//  Font: Space Mono (Regular + Bold)        Page: A3 (297 × 420 mm), portrait
 //  Structures: drawn from SMILES with the typed-smiles package
-//  Compile:  typst compile medication-poster.typ     (needs Typst 0.15+)
+//  Compile:  typst compile medication-poster-a3.typ     (needs Typst 0.15+)
 // ============================================================================
 
 #import "@preview/typed-smiles:0.14.0": smiles
@@ -134,7 +134,7 @@
 // ============================================================================
 //  LAYOUT
 // ============================================================================
-#set page(width: 11in, height: 17in, margin: (x: 0.55in, top: 0.5in, bottom: 0.45in))
+#set page(paper: "a3", margin: (x: 14mm, top: 12mm, bottom: 11mm))
 #set text(font: "Space Mono", size: 8pt, fill: ink)
 #set par(leading: 0.45em)
 
@@ -258,7 +258,7 @@
   let cell(body) = block(width: 100%, height: 100%, inset: (x: 6pt),
     align(horizon, body))
   grid(
-    columns: (1.7in, 0.7in, 0.7in) + (1fr,) * times.len() + (0.72in, 1.12in),
+    columns: (44mm, 18mm, 18mm) + (1fr,) * times.len() + (18mm, 29mm),
     rows: (20pt,) + (21pt,) * schedule.len(),
     inset: 0pt,
     stroke: (x, y) => if y == 0 { (x: 0.5pt + rgb("#5b77a0")) } else { 0.5pt + grid-line },
@@ -288,7 +288,7 @@
 #header
 #v(12pt)
 #section-title(1, "PHARMACOLOGY")
-#cards(3.53in)
+#cards(3.4in)
 #v(16pt)
 #section-title(2, "DAILY SCHEDULE")
 #schedule-table
