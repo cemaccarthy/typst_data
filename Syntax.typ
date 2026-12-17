@@ -28,10 +28,10 @@ Here is our introduction for our article on writing with the typset language kno
 
 _which will render as:_
 
+#box(stroke: 0.7pt, inset: 7pt)[= 
+  Here is Our Heading
 
-#box(stroke: 0.7pt, inset: 7pt)[= Here is Our Heading
-
-Here is our introduction for our article on writing with the typset language known as "Typst". Typst is very useful for formatting documents, writing mathematical formulae, and writing academic papers.
+  Here is our introduction for our article on writing with the typset language known as "Typst". Typst is     very useful for formatting documents, writing mathematical formulae, and writing academic papers.
 ]
 
 To add a new paragraph, just add a blank line in between two lines of text. If that paragraph needs a subheading, produce it by typing == instead of =. The number of = characters determines the nesting level of the heading.
@@ -51,3 +51,4 @@ _which will render as:_
   + this is the second entry
   + this is our last entry
 ]
+
