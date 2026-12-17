@@ -4,6 +4,7 @@
  "pinned": [],
  "order": {
   "Calendar 2.typ": -12,
+  "Calendar 3.typ": -24,
   "Chem 2.typ": -18,
   "Intorn'ad una fonte, in pratello.typ": -17,
   "Syntax.typ": -23,
@@ -31,6 +32,10 @@
   "Calendar 2.typ": [
    1797137714,
    1797212043
+  ],
+  "Calendar 3.typ": [
+   1797514303,
+   1797514304
   ],
   "Chem 2.typ": [
    1797158876,
