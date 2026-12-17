@@ -28,6 +28,7 @@ Here is our introduction for our article on writing with the typset language kno
 
 _which will render as:_
 
+
 #box(stroke: 0.7pt, inset: 7pt)[= Here is Our Heading
 
 Here is our introduction for our article on writing with the typset language known as "Typst". Typst is very useful for formatting documents, writing mathematical formulae, and writing academic papers.
@@ -42,6 +43,9 @@ Now we'll add a a numbered list to our document. For each item of the list, we t
 + this is the second entry
 + this is our last entry
 ```
+
+which will render as:
+
 #box(stroke: 0.7pt, inset: 7pt)[
   + this is the first entry within our list
   + this is the second entry
