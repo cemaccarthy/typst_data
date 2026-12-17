@@ -88,14 +88,16 @@
 #let cal-events = (
   "1":  holiday[New Year's Day],
   "9":  todo[Pick-up Dextroamphetamine IR Prescription],
-  "13": event(time: "2 PM")[Dr. Jalal Appointment (Psychiatrist)],
+  "13": (
+    event(time: "2 PM")[Dr. Jalal Appointment (Psychiatrist)],
+    todo[Pick-up Dextroamphetamine ER & Escitalopram Prescriptions],
+  ),
   "14": (
     holiday[Valentine's Day],
     event[Date with Bri],
-    todo[Pick-up Dextroamphetamine ER & Escitalopram Prescriptions],
   ),
-  "18": holiday[Martin Luther King Jr. Day],
-  "28":  todo[Pick-up Dextroamphetamine ER & Escitalopram Prescriptions],
+  "23":  todo[Pick-up Dextroamphetamine IR Prescription],
+  "27":  todo[Pick-up Dextroamphetamine ER & Escitalopram Prescriptions],
 )
 
 // ═══════════════════════════════════════════════════════════════════════
