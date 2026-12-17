@@ -9,7 +9,9 @@
 
 == 1. Writing in Typst
 
+Let's start by writing the introduction. All we
 
+```typst
 
-=== Set Rules
+```
 
