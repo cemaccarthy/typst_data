@@ -12,7 +12,8 @@
 
 // ---- COURSE DETAILS (placeholders) -----------------------------------------
 #let course = (
-  clinic: "Harbour Mental Health Clinic",
+  clinic: "At home (prescribed)",
+  route: "Intranasal",               // one of the `routes` below
   prescriber: "Dr. A. Rivera",
   route: "IV infusion",              // one of the `routes` below
   start: "Mon 07 Dec 2026",
