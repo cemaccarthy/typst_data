@@ -1,7 +1,7 @@
 #set page(
   paper: "us-letter",
   header: align(left)[
-    Music is a Great Thing to Listen To
+    
   ],
   numbering: "1",
 )
@@ -10,3 +10,7 @@
   font: "Libertinus Serif",
   size: 11pt,
 )
+#title[
+  A Fluid Dynamic Model
+  for Glacier Flow
+]
