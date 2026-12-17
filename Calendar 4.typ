@@ -92,10 +92,6 @@
     event(time: "2 PM")[Dr. Jalal Appointment (Psychiatrist)],
     todo[Pick-up Dextroamphetamine ER & Escitalopram Prescriptions],
   ),
-  "14": (
-    holiday[Valentine's Day],
-    event[Date with Bri],
-  ),
   "23":  todo[Pick-up Dextroamphetamine IR Prescription],
   "27":  todo[Pick-up Dextroamphetamine ER & Escitalopram Prescriptions],
 )
