@@ -6,6 +6,7 @@
   "Calendar 2.typ": -12,
   "Chem 2.typ": -18,
   "Intorn'ad una fonte, in pratello.typ": -17,
+  "Syntax.typ": -23,
   "Table.typ": -14,
   "Test 3.typ": -3,
   "Test 8.typ": -19,
@@ -38,6 +39,10 @@
   "Intorn'ad una fonte, in pratello.typ": [
    1797154616,
    1797156303
+  ],
+  "Syntax.typ": [
+   1797484247,
+   1797484276
   ],
   "Table.typ": [
    1797141224,
