@@ -1,8 +1,7 @@
 #set page(
   paper: "us-letter",
-  header: align(right)[
-    A Fluid Dynamic Model for
-    Glacier Flow
+  header: align(left)[
+    Music is a Great Thing to Listen To
   ],
   numbering: "1",
 )
