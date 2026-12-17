@@ -95,12 +95,7 @@
     todo[Pick-up Dextroamphetamine ER & Escitalopram Prescriptions],
   ),
   "18": holiday[Martin Luther King Jr. Day],
-  "26": (
-    event(time: "9:30 AM")[Team sync],
-    todo(done: true)[Pay rent],
-    todo[Call pharmacy],
-  ),
-  "26":  todo[Pick-up Dextroamphetamine ER & Escitalopram Prescriptions],
+  "28":  todo[Pick-up Dextroamphetamine ER & Escitalopram Prescriptions],
 )
 
 // ═══════════════════════════════════════════════════════════════════════
