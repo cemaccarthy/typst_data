@@ -37,3 +37,13 @@ To add a new paragraph, just add a blank line in between two lines of text. If t
 
 Now we'll add a a numbered list to our document. For each item of the list, we type a + character at the beginning of the line. Typst will automatically number the items.
 
+```typst
++ this is the first entry within our list
++ this is the second entry
++ this is our last entry
+```
+#box(stroke: 0.7pt, inset: 7pt)[
+  + this is the first entry within our list
+  + this is the second entry
+  + this is our last entry
+]
