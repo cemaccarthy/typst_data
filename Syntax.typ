@@ -7,4 +7,6 @@
   How to Write Using the Typset "Typst"
 ]
 
-== 
+== Formatting
+
+==
