@@ -4,6 +4,7 @@
  "pinned": [],
  "order": {
   "BA 2.typ": -30,
+  "BA 3.typ": -31,
   "Behavioural Activation.typ": -29,
   "Calendar 2.typ": -12,
   "Calendar 3.typ": -24,
@@ -38,6 +39,10 @@
   "BA 2.typ": [
    1797523465,
    1797523545
+  ],
+  "BA 3.typ": [
+   1797523628,
+   1797523628
   ],
   "Behavioural Activation.typ": [
    1797523143,
