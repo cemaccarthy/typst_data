@@ -2,7 +2,7 @@
 #set page(
   paper: "us-letter",
   flipped: true,        // Landscape fits 7 writable columns comfortably
-  margin: (x: 0.45in, y: 0.45in),
+  margin: (x: 1.3, y: 2.5cm),
 )
 
 // ── 2. TYPOGRAPHY ──────────────────────────────────────────
@@ -59,3 +59,104 @@
 // Mix holidays, events, and to-dos freely inside each day's tuple
 #let entries = (
   "1": (
+    holiday("New Year's Day"),
+    todo("Set monthly goals"),
+    todo("Rest & reading"),
+  ),
+  "5": (
+    event("9:30 AM — Dentist"),
+    todo("Pick up prescription"),
+  ),
+  "12": (
+    event("18:00 — Piano practice"),
+    todo("Finalize essay draft"),
+    todo("Back up notes"),
+  ),
+  "19": (
+    todo("Return library books"),
+  ),
+  "24": (
+    event("Package delivery"),
+    todo("Test new components"),
+  ),
+)
+
+// ── 6. HEADER ──────────────────────────────────────────────
+#block(below: 12pt)[
+  #text(size: 20pt, weight: "bold", fill: accent)[#month-title]
+  #h(1fr)
+  #text(size: 8pt, fill: gray)[
+    #box(width: 8pt, height: 8pt, fill: holiday-color.lighten(88%), stroke: (left: 2pt + holiday-color)) Holiday
+    #h(10pt)
+    #box(width: 8pt, height: 8pt, fill: event-color.lighten(90%), stroke: (left: 2pt + event-color)) Event
+    #h(10pt)
+    ☐ To-Do
+  ]
+]
+
+// ── 7. GRID GENERATION ─────────────────────────────────────
+#let weekdays = ("Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday")
+
+#let header-cells = weekdays.map(d =>
+  rect(
+    width: 100%,
+    height: 22pt,
+    fill: accent,
+    stroke: 0.5pt + accent,
+    inset: (x: 6pt, y: 4pt),
+  )[
+    #align(center + horizon)[
+      #text(fill: white, weight: "semibold", size: 8.5pt, tracking: 0.05em)[#upper(d)]
+    ]
+  ]
+)
+
+#let total-slots = calc.ceil((start-day + days-in-month) / 7) * 7
+
+#let day-cells = range(total-slots).map(i => {
+  let day-num = i - start-day + 1
+  let is-weekend = calc.rem(i, 7) == 0 or calc.rem(i, 7) == 6
+  let is-valid-day = day-num >= 1 and day-num <= days-in-month
+
+  if not is-valid-day {
+    rect(
+      width: 100%,
+      height: 100%,
+      fill: muted-bg,
+      stroke: 0.5pt + border-color,
+    )[]
+  } else {
+    let day-key = str(day-num)
+    let day-items = entries.at(day-key, default: ())
+
+    rect(
+      width: 100%,
+      height: 100%,
+      fill: if is-weekend { weekend-bg } else { white },
+      stroke: 0.5pt + border-color,
+      inset: 5pt,
+    )[
+      #text(
+        size: 9.5pt,
+        weight: "bold",
+        fill: if is-weekend { accent } else { rgb("#333") },
+      )[#day-num]
+
+      #v(3pt)
+
+      #for item in day-items [
+        #item
+      ]
+    ]
+  }
+})
+
+#let num-weeks = int(total-slots / 7)
+
+#grid(
+  columns: (1fr,) * 7,
+  rows: (22pt,) + (1fr,) * num-weeks,
+  gutter: 0pt,
+  ..header-cells,
+  ..day-cells,
+)
