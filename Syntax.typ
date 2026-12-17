@@ -1,7 +1,7 @@
 #set page(
   paper: "us-letter",
   header: align(left)[
-    Using the Typeset "Typset"
+    Christopher MacCarthy
   ],
   numbering: "1",
 )
