@@ -62,7 +62,7 @@
     holiday("New Year's Day"),
   ),
   "13": (
-    event("Dr. Ja")
+    event("Dr. Jalal Appointment (Psychiatrist) at"),
   ),
   "14": (
     holiday("Valentines Day"),
