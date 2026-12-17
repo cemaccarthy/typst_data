@@ -1,13 +1,13 @@
-#set text(
-  font: "Comfortaa",
-  size: 11pt
+#set page(
+  paper: "us-letter",
+  header: align(right)[
+    A Fluid Dynamic Model for
+    Glacier Flow
+  ],
+  numbering: "1",
 )
-
-#show title: set text(size: 17pt)
-#show title: set align(center)
-#show title: set block(below: 1.2em)
-
-#title[The title
-]
-
-This is a paragraph of text. 
+#set par(justify: true)
+#set text(
+  font: "Libertinus Serif",
+  size: 11pt,
+)
