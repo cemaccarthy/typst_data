@@ -20,6 +20,7 @@
   "calendar.typ": -5,
   "chem.typ": -6,
   "dexedrine poster.typ": -33,
+  "ketamine therapy tracker.typ": -34,
   "line graph.typ": -13,
   "music 2.typ": -9,
   "ocpd.typ": -10,
@@ -105,6 +106,10 @@
   "dexedrine poster.typ": [
    1797525697,
    1797525792
+  ],
+  "ketamine therapy tracker.typ": [
+   1797528350,
+   1797528351
   ],
   "line graph.typ": [
    1797138324,
