@@ -366,3 +366,137 @@
 #v(4mm)
 #section-title(3, "PROGRESS")
 #progress
+
+// ============================================================================
+//  PAGE 2 · BEFORE EVERY DOSE — read and tick through each time
+// ============================================================================
+// Fill these from your prescriber's instructions. none = blank line to fill by pen.
+#let plan = (
+  bp-max: none,            // e.g. "140/90" — don't dose above this
+  food-hours: none,        // stop eating this many hours before
+  drink-mins: none,        // stop drinking this many minutes before
+  wait-mins: none,         // minutes between sprays, if more than one
+  prescriber-phone: none,
+  pharmacy-phone: none,
+  support-person: none,
+)
+
+#let blank(v, w: 16mm) = box(width: w, baseline: 1.5pt, height: 10pt,
+  stroke: (bottom: 0.6pt + navy), inset: (x: 1pt),
+  align(center + bottom, text(size: 7.6pt, weight: "bold", fill: navy, if v == none { "" } else { str(v) })))
+
+#let check-item(title, body: none, flag: false) = grid(
+  columns: (5.5mm, 1fr), column-gutter: 1mm,
+  box(inset: (top: 1pt), box(width: 8.4pt, height: 8.4pt, radius: 1.8pt, stroke: 0.9pt + if flag { hol-bar } else { ink })),
+  {
+    text(size: 8.4pt, weight: "bold", fill: if flag { hol-ink } else { navy }, title)
+    if body != none { linebreak(); text(size: 7.3pt, fill: body-ink, body) }
+  },
+)
+
+#let step-card(n, title, items, bar: blue) = block(width: 100%, breakable: false, stroke: 0.5pt + grid-line, {
+  block(width: 100%, fill: bar, inset: (x: 3mm, y: 2.2mm), spacing: 0pt,
+    grid(columns: (auto, 1fr), column-gutter: 2.5mm, align: horizon,
+      text(size: 7pt, fill: white.transparentize(30%), pad2(n)),
+      text(size: 8pt, weight: "bold", fill: white, spaced(amount: 0.16em, title))))
+  block(width: 100%, inset: 3.4mm, spacing: 0pt, fill: dots,
+    stack(spacing: 3.6mm, ..items))
+})
+
+#let page2-header = {
+  grid(
+    columns: (1fr, auto),
+    align: (left + bottom, right + bottom),
+    {
+      text(size: 6.6pt, fill: muted, spaced(amount: 0.2em, "2026.12  //  INTRANASAL KETAMINE AT HOME  //  READ EVERY TIME"))
+      v(-3pt)
+      text(size: 28pt, weight: "bold", fill: navy, "Before")
+      h(9pt)
+      text(size: 28pt, fill: blue, "Each Dose")
+    },
+    box(inset: (bottom: 5pt), text(fill: muted, size: 6.4pt, {
+      box(baseline: 0.8pt, box(width: 6pt, height: 6pt, radius: 1.3pt, stroke: 0.7pt + ink)); h(3pt); [Check]; h(9pt)
+      box(baseline: 0.8pt, box(width: 6pt, height: 6pt, radius: 1.3pt, stroke: 0.7pt + hol-bar)); h(3pt); [Stop sign]
+    })),
+  )
+  v(4pt)
+  block(width: 100%, height: 4pt, {
+    place(top, line(length: 100%, stroke: 0.6pt + blue))
+    place(top + left, dy: 0.3pt, rect(width: 22%, height: 2.6pt, fill: blue))
+  })
+}
+
+#pagebreak()
+#page2-header
+#v(3mm)
+#tag(hol-bar, hol-bg, text(size: 7.6pt, fill: hol-ink,
+  [*If any red item applies, don't dose today. Call your prescriber.* These checks follow your prescriber's instructions; where they differ, your prescriber's instructions win.]))
+#v(4mm)
+
+#grid(
+  columns: (1fr, 1fr),
+  column-gutter: 4mm,
+  // ---- left column ----
+  stack(spacing: 4mm,
+    step-card(1, "MEDICATIONS TODAY", (
+      check-item("Skipped my stimulant",
+        body: [No dextroamphetamine ER or IR today, as instructed.]),
+      check-item("Skipped my pregabalin",
+        body: [Morning and evening doses held, as instructed.]),
+      check-item("Clonazepam only if my prescriber said so",
+        body: [It can blunt ketamine and add to drowsiness.]),
+      check-item("Other medications taken or held as instructed",
+        body: [Ask about atomoxetine and propranolol if unsure: both affect heart rate and blood pressure.]),
+      check-item("No alcohol, cannabis or other sedatives today", flag: true),
+    )),
+    step-card(2, "BLOOD PRESSURE CHECK", (
+      check-item("Sat quietly for 5 minutes first",
+        body: [Feet flat, back supported, cuff arm resting at heart level. No caffeine just before.]),
+      check-item("Reading written down",
+        body: [BP #blank(none, w: 18mm) #h(3mm) HR #blank(none, w: 12mm)]),
+      check-item("If high, rested 5 minutes and measured again"),
+      check-item([Not above #blank(plan.bp-max, w: 18mm) — if it is, don't dose], flag: true),
+    )),
+    step-card(3, "MY BODY", (
+      check-item([No food for #blank(plan.food-hours, w: 9mm) h and no drinks for #blank(plan.drink-mins, w: 9mm) min],
+        body: [Reduces nausea and vomiting.]),
+      check-item("Used the bathroom"),
+      check-item("Blew my nose gently",
+        body: [Other nasal sprays used earlier, as my prescriber directed.]),
+      check-item("Feeling well enough today",
+        body: [Not dosing if I have a cold, blocked nose, chest pain, or feel unusually unwell.], flag: true),
+    )),
+  ),
+  // ---- right column ----
+  stack(spacing: 4mm,
+    step-card(4, "MY SPACE & SUPPORT", (
+      check-item("Comfortable place to sit back or lie down",
+        body: [Blanket, eye mask, calm music, lights low.]),
+      check-item("Water, tissues and a bowl or bag nearby, in case of nausea"),
+      check-item([Someone home or reachable: #blank(plan.support-person, w: 28mm)]),
+      check-item("Phone within reach, on Do Not Disturb"),
+      check-item("No driving, work or big decisions for the rest of the day",
+        body: [Not driving until the next day, after a night's sleep.], flag: true),
+    )),
+    step-card(5, "THE DOSE", (
+      check-item("Right medication, right dose, as prescribed",
+        body: [Checked the label and the device.]),
+      check-item([Waited #blank(plan.wait-mins, w: 9mm) min between sprays, if more than one]),
+      check-item("Intention set",
+        body: [One sentence about what I hope to notice or let go of.]),
+      check-item("Never an extra dose", flag: true),
+    )),
+    step-card(6, "AFTERWARDS", (
+      check-item("Stayed sitting or lying until the effects passed",
+        body: [Stand up slowly; dizziness is common.]),
+      check-item("Checked blood pressure again, if my prescriber asked"),
+      check-item("Filled in this session's card on page 1"),
+    )),
+    step-card(7, "GET HELP", bar: hol-bar, (
+      check-item("Call 9-1-1 for chest pain, trouble breathing, fainting, a seizure, or severe headache", flag: true),
+      check-item("Call or text 9-8-8 if I feel unsafe or have thoughts of suicide", flag: true),
+      check-item([Prescriber #blank(plan.prescriber-phone, w: 32mm)]),
+      check-item([Pharmacy #blank(plan.pharmacy-phone, w: 33mm)]),
+    )),
+  ),
+)
