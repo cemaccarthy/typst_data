@@ -100,6 +100,7 @@
     todo(done: true)[Pay rent],
     todo[Call pharmacy],
   ),
+  "26":  todo[Pick-up Dextroamphetamine ER & Escitalopram Prescriptions],
 )
 
 // ═══════════════════════════════════════════════════════════════════════
