@@ -63,3 +63,11 @@ If we wanted to add a bulleted list, we would use the - character instead of the
 ```
 
 _which will render as:_
+
+#box(stroke: 0.7pt, inset: 7pt)[
+  + point 1
+    - indent A
+    - indent B
+  + point 2
+  + point 3
+]
