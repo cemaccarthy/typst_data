@@ -11,6 +11,7 @@
   "Calendar 4.typ": -25,
   "Chem 2.typ": -18,
   "Intorn'ad una fonte, in pratello.typ": -17,
+  "Medication Profile.typ": -32,
   "Syntax.typ": -23,
   "Table.typ": -14,
   "Test 3.typ": -3,
@@ -67,6 +68,10 @@
   "Intorn'ad una fonte, in pratello.typ": [
    1797154616,
    1797156303
+  ],
+  "Medication Profile.typ": [
+   1797524495,
+   1797524496
   ],
   "Syntax.typ": [
    1797484247,
