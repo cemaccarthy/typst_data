@@ -1,6 +1,6 @@
 #set text(
   font: "Comfortaa",
-  size: 10pt
+  size: 13pt
 )
 
 #show title: set text(size: 17pt)
