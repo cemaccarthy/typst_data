@@ -18,4 +18,5 @@ Here is our introduction for our article on writing with the typset language kno
 Our introduction will render as:
 #box(stroke: 0.7pt, inset: 7pt)[Here is our introduction for our article on writing with the typset language known as "Typst". Typst is very useful for formatting documents, writing mathematical formulae, and writing academic papers.]
 
-Next, we'll insert a heading into our document. Most of Typst uses basic markup formatting. 
+Next, we'll insert a heading into our document. Most of Typst uses basic markup formatting. To add a heading, enter the = character and to emphasize some text with italics, enclose it in \_underscores\_.
+
