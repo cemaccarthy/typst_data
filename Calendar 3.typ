@@ -63,22 +63,7 @@
     todo("Set monthly goals"),
     todo("Rest & reading"),
   ),
-  "5": (
-    event("9:30 AM — Dentist"),
-    todo("Pick up prescription"),
-  ),
-  "12": (
-    event("18:00 — Piano practice"),
-    todo("Finalize essay draft"),
-    todo("Back up notes"),
-  ),
-  "19": (
-    todo("Return library books"),
-  ),
-  "24": (
-    event("Package delivery"),
-    todo("Test new components"),
-  ),
+  ""
 )
 
 // ── 6. HEADER ──────────────────────────────────────────────
