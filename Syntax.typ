@@ -9,5 +9,7 @@
 
 == 1. Formatting
 
+In this chapter, we will see how to format your report using Typst’s styling system.
+
 === Set Rules
 
