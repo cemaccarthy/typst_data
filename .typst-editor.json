@@ -24,6 +24,7 @@
   "line graph.typ": -13,
   "music 2.typ": -9,
   "ocpd.typ": -10,
+  "schizoid poster.typ": -35,
   "song.typ": -8,
   "syntax 3.typ": -16,
   "syntax tree.typ": -4,
@@ -122,6 +123,10 @@
   "ocpd.typ": [
    1797137305,
    1797137306
+  ],
+  "schizoid poster.typ": [
+   1797532356,
+   1797532358
   ],
   "song.typ": [
    1797136908,
