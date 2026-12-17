@@ -7,7 +7,7 @@
 
 // ── 2. TYPOGRAPHY ──────────────────────────────────────────
 #set text(
-  font: "Helvetica", // Swap for any installed font (e.g. "Inter", "IBM Plex Sans", "EB Garamond")
+  font: "Didact Gothic", // Swap for any installed font (e.g. "Inter", "IBM Plex Sans", "EB Garamond")
   size: 9pt,
   fill: rgb("#1f2328"),
 )
