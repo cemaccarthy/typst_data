@@ -55,5 +55,6 @@ _which will render as:_
 If we wanted to add a bulleted list, we would use the - character instead of the + character. We can also nest lists: For example, we can add a sub-list to the first item of the list above by indenting it.
 
 ```typst
-
++ Point 1
+  
 ```
