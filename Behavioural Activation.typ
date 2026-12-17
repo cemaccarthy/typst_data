@@ -205,4 +205,179 @@
   box(width: 2.2pt, height: 7pt, fill: bar)
   box(width: 6pt, height: 7pt, fill: bg)
 })
-#let legend-pill(label, fg, bg) = box(baseline: 1pt, fill: bg, radius: 1.5pt, inset: (x: 2.
+#let legend-pill(label, fg, bg) = box(baseline: 1pt, fill: bg, radius: 1.5pt, inset: (x: 2.5pt, y: 1.6pt),
+  text(size: 6pt, weight: "bold", fill: fg, label))
+
+#let header = {
+  grid(
+    columns: (1fr, auto),
+    align: (left + bottom, right + bottom),
+    {
+      text(size: 7pt, fill: muted, spaced(amount: 0.2em,
+        str(week-start.year()) + ".W" + pad2(iso-week)
+        + "  //  " + mon-abbr(week-start) + " " + pad2(week-start.day())
+        + "–" + (if week-end.month() != week-start.month() { mon-abbr(week-end) + " " } else { "" })
+        + pad2(week-end.day())
+        + "  //  BEHAVIOURAL ACTIVATION"))
+      v(-3pt)
+      text(size: 31pt, weight: "bold", fill: navy, "Week " + pad2(iso-week))
+      h(12pt)
+      text(size: 31pt, fill: blue, "Activity Log")
+    },
+    box(inset: (bottom: 6pt), text(fill: muted, size: 7.5pt, {
+      legend-swatch(ev-bar, ev-bg); h(4pt); [Planned]; h(12pt)
+      checkbox(true); h(4pt); [Done]; h(12pt)
+      legend-pill("P", hol-ink, hol-bg); h(4pt); [Pleasure]; h(12pt)
+      legend-pill("A", ev-ink, ev-bg); h(4pt); [Achievement]; h(12pt)
+      [Scores 0–10]
+    })),
+  )
+  v(7pt)
+  block(width: 100%, height: 4pt, {
+    place(top, line(length: 100%, stroke: 0.6pt + blue))
+    place(top + left, dy: 0.3pt, rect(width: 22%, height: 2.6pt, fill: blue))
+  })
+}
+
+// ---- Main grid ------------------------------------------------------------------
+#let day-names = ("MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY", "SUNDAY")
+#let is-weekend(i) = i == 5 or i == 6
+
+#let date-cell(i) = dotted-cell(inset: (x: 5pt, y: 4pt), {
+  grid(
+    columns: (auto, 1fr),
+    column-gutter: 5pt,
+    align: (left + horizon, left + horizon),
+    text(size: 11pt, weight: "bold", fill: if is-weekend(i) { blue } else { ink }, pad2(dates.at(i).day())),
+    if holidays.at(i) != none {
+      tag(hol-bar, hol-bg, text(weight: "bold", fill: hol-ink, holidays.at(i)))
+    },
+  )
+})
+
+#let block-label(b) = block(width: 100%, height: 100%, inset: (x: 5pt, y: 5pt), {
+  text(size: 5.8pt, weight: "bold", fill: blue, spaced(amount: 0.14em, b.at(0)))
+  linebreak()
+  text(size: 5.8pt, fill: muted, b.at(1))
+})
+
+#let mood-cell(i) = dotted-cell(inset: (x: 5pt, y: 4pt), {
+  let m = mood.at(i)
+  set align(horizon)
+  grid(
+    columns: (1fr, 18pt),
+    column-gutter: 4pt,
+    align: (left + horizon, right + horizon),
+    box(width: 100%, height: 4pt, radius: 2pt, fill: track-bg,
+      if m != none { box(width: m * 10%, height: 4pt, radius: 2pt, fill: blue) }),
+    text(size: 7pt, weight: "bold", fill: if m == none { muted } else { ink },
+      if m == none { "–" } else { pad2(m) }),
+  )
+})
+
+#let tracker-grid(block-h) = grid(
+  columns: (0.62in,) + (1fr,) * 7,
+  rows: (16pt, 24pt) + (block-h,) * blocks.len() + (20pt,),
+  inset: 0pt,
+  stroke: (x, y) => if y == 0 { (x: 0.5pt + rgb("#5b77a0")) } else { 0.5pt + grid-line },
+  fill: (x, y) => if y == 0 { blue } else if x == 0 { white }
+                  else if is-weekend(x - 1) { weekend-bg } else { white },
+  // header row
+  block(width: 100%, height: 100%),
+  ..day-names.map(n => block(width: 100%, height: 100%,
+    align(center + horizon, text(size: 6.8pt, weight: "bold", fill: white, spaced(amount: 0.14em, n))))),
+  // dates row
+  block(width: 100%, height: 100%, inset: (x: 5pt),
+    align(horizon, text(size: 5.8pt, fill: muted, "W" + pad2(iso-week)))),
+  ..range(7).map(date-cell),
+  // time blocks
+  ..range(blocks.len()).map(r => (
+    block-label(blocks.at(r)),
+    ..range(7).map(d => dotted-cell(
+      stack(spacing: 4pt, ..log.at(d).at(r).map(render-item)))),
+  )).flatten(),
+  // mood row
+  block(width: 100%, height: 100%, inset: (x: 5pt),
+    align(horizon, text(size: 5.8pt, weight: "bold", fill: blue, spaced(amount: 0.14em, "MOOD")))),
+  ..range(7).map(mood-cell),
+)
+
+// ---- Bottom panels --------------------------------------------------------------
+#let panel-title(s) = block(spacing: 0pt, {
+  text(size: 6.8pt, weight: "bold", fill: blue, spaced(amount: 0.18em, s))
+  v(-2pt)
+  line(length: 100%, stroke: 0.5pt + grid-line)
+})
+
+#let panel(title, body) = block(
+  width: 100%, height: 100%, inset: (x: 7pt, top: 6pt, bottom: 6pt),
+  stroke: 0.5pt + grid-line,
+  {
+    place(top + left, dx: -7pt, dy: -6pt, rect(width: 100% + 14pt, height: 100% + 12pt, fill: dots))
+    panel-title(title)
+    v(6pt)
+    body
+  },
+)
+
+// weekly averages of P and A from logged activities
+#let all-done = log.flatten().filter(it => it.kind == "done")
+#let avg(key) = {
+  let xs = all-done.map(it => it.at(key)).filter(v => v != none)
+  if xs.len() == 0 { "–" } else { str(calc.round(xs.sum() / xs.len(), digits: 1)) }
+}
+
+#let mood-chart = {
+  let h = 0.62in
+  grid(
+    columns: (1fr,) * 7, column-gutter: 4pt, align: center + bottom,
+    ..mood.map(m => box(width: 100%, height: h, {
+      place(bottom + center, box(width: 70%, height: h, fill: track-bg, radius: (top: 1.5pt)))
+      if m != none {
+        place(bottom + center, box(width: 70%, height: h * m / 10, fill: blue, radius: (top: 1.5pt)))
+      }
+    })),
+    ..("M", "T", "W", "T", "F", "S", "S").map(s => text(size: 5.5pt, weight: "bold", fill: muted, s)),
+  )
+}
+
+#let stat(label, value, fg, bg) = box(
+  fill: bg, radius: 2pt, inset: (x: 5pt, y: 4pt),
+  {
+    text(size: 5.5pt, weight: "bold", fill: fg, spaced(amount: 0.14em, label))
+    linebreak()
+    text(size: 13pt, weight: "bold", fill: fg, value)
+  },
+)
+
+#let bottom-row(height) = grid(
+  columns: (1.5fr, 1.25fr, 0.95fr, 1.9fr),
+  rows: height,
+  column-gutter: 8pt,
+  panel("MY VALUES THIS WEEK",
+    stack(spacing: 6pt, ..values.enumerate().map(((n, v)) => grid(
+      columns: (14pt, 1fr),
+      text(weight: "bold", fill: blue, pad2(n + 1)), text(fill: body-ink, v))))),
+  panel("MOOD 0–10", mood-chart),
+  panel("AVERAGES", stack(spacing: 5pt,
+    stat("PLEASURE", avg("p"), hol-ink, hol-bg),
+    stat("ACHIEVEMENT", avg("a"), ev-ink, ev-bg))),
+  panel("REFLECTION", {
+    text(size: 5.8pt, weight: "bold", fill: blue, spaced(amount: 0.14em, "WHAT LIFTED MY MOOD"))
+    linebreak()
+    text(fill: body-ink, reflection.helped)
+    v(5pt)
+    text(size: 5.8pt, weight: "bold", fill: blue, spaced(amount: 0.14em, "WHAT GOT IN THE WAY"))
+    linebreak()
+    text(fill: body-ink, reflection.blocked)
+  }),
+)
+
+// ============================================================================
+//  PAGE
+// ============================================================================
+#header
+#v(10pt)
+#tracker-grid(0.68in)
+#v(9pt)
+#bottom-row(1.4in)
