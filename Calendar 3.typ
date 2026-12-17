@@ -65,7 +65,7 @@
     todo("Pick-up Dextroamphetamine ER & Escitalopram Prescriptions"),
   ),
   "9": (
-    todo("Pick-up Dextroamphetamine IR Prescription")
+    todo()
   )
   "13": (
     event("Dr. Jalal Appointment (Psychiatrist) at 2 PM"),
@@ -76,10 +76,7 @@
   ),
   "21": (
     todo("Pick-up Dextroamphetamine ER & Escitalopram Prescriptions")
-  ),
-  "23": (
-  
-)
+  )
 )
 
 // ── 6. HEADER ──────────────────────────────────────────────
