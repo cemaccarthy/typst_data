@@ -61,6 +61,9 @@
   "1": (
     holiday("New Year's Day"),
   ),
+  "13": (
+    event("Dr. Ja")
+  ),
   "14": (
     holiday("Valentines Day"),
     event("Date with Bri"),
