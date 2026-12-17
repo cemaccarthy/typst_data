@@ -12,6 +12,17 @@
   fill: rgb("#1f2328"),
 )
 
+#let tag(label, color) = block(
+  below: 2.5pt,
+  width: 100%,
+  fill: color.lighten(85%),
+  stroke: (left: 2pt + color),
+  inset: (x: 3pt, y: 2pt),
+)[#text(size: 7.5pt, fill: color.darken(25%))[#label]]
+
+// Usage inside events dictionary:
+// "12": (tag("Essay due", rgb("#b91c1c")), tag("Piano", rgb("#1d4ed8"))),
+
 // ── 3. CALENDAR DATA ───────────────────────────────────────
 #let month-title = "January 2027"
 #let days-in-month = 31
