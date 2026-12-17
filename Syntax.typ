@@ -12,5 +12,5 @@
 )
 
 #title[
-  How to
+  How to Write Using the Typset ""
 ]
