@@ -38,7 +38,7 @@
 #let log = (
   // Monday
   (
-    a("Shower & get dressed", p: 3, a: 5),
+    plan("Shower & get dressed", p: 3, a: 5),
     act("Work — team wrap-up", p: 4, a: 7),
     act("Lunch outside", p: 6, a: 2),
     act("Emails", p: 2, a: 5),
