@@ -1,5 +1,5 @@
 #set text(
-  font: "New Computer Modern",
+  font: "Comfortaa",
   size: 10pt
 )
 #show title: set align(center)
