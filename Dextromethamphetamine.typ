@@ -2,8 +2,8 @@
 // Wrap-around size: 65 x 25 mm. Pure black on white for label printers.
 
 #let med = (
-  name:      "D-methamphetamine",        // generic name, e.g. "Fluticasone"
-  form:      "HCl",             // shown in the lighter weight after the name
+  name:      "Desoxyephedrine",        // generic name, e.g. "Fluticasone"
+  form:      " ",             // shown in the lighter weight after the name
   strength:  "20 mg / spray",
   dose:      "6 sprays / nostril",
   frequency: "Once Weekly",
