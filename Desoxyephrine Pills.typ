@@ -15,7 +15,7 @@
   form:       "Capsules",
   directions: "Take 1-3 capsules by mouth as needed.",
   patient:    "Christopher MacCarthy",
-  rx-number:  "0000000",
+  rx-number:  "8",
   din:        "00000000",
   filled:     "2026.12.17",
   quantity:   "30",
