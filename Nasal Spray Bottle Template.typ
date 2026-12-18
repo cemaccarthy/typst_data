@@ -18,7 +18,7 @@
 
 #let ink = black
 
-#set page(width: 65mm, height: 25mm, margin: (x: 2.2mm, y: 1.8mm), fill: white)
+#set page(width: 65mm, height: 25mm, margin: (x: 2.2mm, y: 1.8mm), fill: white, numbering: none, footer: none)
 #set text(font: "Space Mono", size: 5pt, fill: ink)
 #set par(leading: 0.35em, spacing: 0pt)
 #set block(spacing: 0pt)
