@@ -13,7 +13,7 @@
   volume:    "10 ml",
   filled:    "2026.12",
   tag:       "NASAL",             // small box on the right of the bar, e.g. "PRN"
-  note:      "Shake well. May trigger mania or psychosis in",
+  note:      "Shake well. May trigger mania or psychosis in certain individuals.",
 )
 
 #let ink = black
