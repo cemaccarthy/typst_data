@@ -23,7 +23,7 @@
   prescriber: "Christopher MacCarthy",
   use-by:     "2027.12",
   pharmacy:   "MacCarthy Pharmaceuticals",
-  address:    "1 · City, BC",
+  address:    "26909 33 Avenue · Aldergro, BC",
   phone:      "000-000-0000",
   note:       "Keep out of reach of children. Store at room temperature.",
   warning:    "May cause dependence and addiction",   // set to none to hide the box
