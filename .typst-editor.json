@@ -3,6 +3,7 @@
  "version": 1,
  "pinned": [],
  "order": {
+  "2-CB.typ": -41,
   "BA 2.typ": -30,
   "BA 3.typ": -31,
   "Behavioural Activation.typ": -29,
@@ -12,10 +13,8 @@
   "Chem 2.typ": -18,
   "Hydromorphone.typ": -38,
   "Intorn'ad una fonte, in pratello.typ": -17,
-  "Ketamine copy.md.typ": -41,
   "Ketamine.typ": -39,
   "Medication Profile.typ": -32,
-  "Nasal Spray Bottle Template copy.md.typ": -40,
   "Nasal Spray Bottle Template.typ": -36,
   "Syntax.typ": -23,
   "Table.typ": -14,
@@ -45,6 +44,10 @@
   "to do.typ": -26
  },
  "times": {
+  "2-CB.typ": [
+   1797570626,
+   1797570792
+  ],
   "BA 2.typ": [
    1797523465,
    1797523545
@@ -81,10 +84,6 @@
    1797154616,
    1797156303
   ],
-  "Ketamine copy.md.typ": [
-   1797570626,
-   1797570792
-  ],
   "Ketamine.typ": [
    1797569915,
    1797570376
@@ -92,10 +91,6 @@
   "Medication Profile.typ": [
    1797524495,
    1797525027
-  ],
-  "Nasal Spray Bottle Template copy.md.typ": [
-   1797570404,
-   1797570602
   ],
   "Nasal Spray Bottle Template.typ": [
    1797568768,
