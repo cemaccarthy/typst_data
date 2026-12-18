@@ -21,7 +21,8 @@
 #set par(leading: 0.35em, spacing: 0pt)
 #set block(spacing: 0pt)
 
-// Tracked small-caps label, as in the poster's field label#let lbl(body) = text(size: 3.6pt, weight: "bold", tracking: 0.12em, upper(body))
+// Tracked small-caps label, as in the poster's field labels
+#let lbl(body) = text(size: 3.6pt, weight: "bold", tracking: 0.12em, upper(body))
 // Wide-tracked meta line, as in the poster's top line
 #let meta(body) = text(size: 3.8pt, tracking: 0.28em, upper(body))
 
