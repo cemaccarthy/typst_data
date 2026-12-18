@@ -6,7 +6,7 @@
 #let med = (
   number:    "10",
   name:      "Hydromorphone",        // generic name, e.g. "Fluticasone"
-  form:      "Nasal Spray",             // shown in the lighter weight after the name
+  form:      "HCl",             // shown in the lighter weight after the name
   strength:  "1 mg / spray",
   dose:      "2 spray / nostril",
   frequency: "PRN",
