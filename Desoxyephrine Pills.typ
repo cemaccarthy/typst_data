@@ -10,7 +10,7 @@
 #let bottle = "120ml"
 
 #let rx = (
-  drug:       "Drug Name",
+  drug:       "Desoxyephedrine",
   strength:   "10 mg",
   form:       "Tablets",
   directions: "Take 1 tablet by mouth once daily in the morning.",
