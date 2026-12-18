@@ -13,7 +13,7 @@
   volume:    "10 ml",
   filled:    "2026.12",
   tag:       "NASAL",             // small box on the right of the bar, e.g. "PRN"
-  note:      "Shake well. May trigger mania or psychosis in certain individuals. Do not take if you take lithum. Do not operate a motor vehicle while under the effects.",
+  note:      "Shake well. May trigger mania or psychosis in certain individuals. May cause seziures if taken with lithum. Do not operate a motor vehicle while under the effects.",
 )
 
 #let ink = black
