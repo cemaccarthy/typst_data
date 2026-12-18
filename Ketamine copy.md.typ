@@ -11,7 +11,7 @@
   filled:    "2026.12",
   tag:       "NASAL",             // small box on the right of the bar, e.g. "PRN"
   note:      "Adminster 2 sprays, then wait ten minutes. Repeat 2 more times. May cause Drowsiness. Do not operate a motor vehcile under the effects.",
-  warning:   "May cause dependence and addiction",
+  warning:   "May trigger psychosis or mania.",
 )
 
 #let ink = black
