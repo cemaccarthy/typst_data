@@ -46,7 +46,7 @@
 #let stroke-w = 1.6pt
 
 // ---------- Title ----------
-#text(size: 20pt, weight: "bold", tracking: 0.12em)[TEST 2]
+#text(size: 20pt, weight: "bold", tracking: 0.12em)[Melodic Analysis on a Theme]
 #h(0.5em)
 #text(size: 11pt, style: "italic")[by Christopher MacCarthy]
 #h(1fr)
