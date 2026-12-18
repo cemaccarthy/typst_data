@@ -6,7 +6,7 @@
   form:      "HCl",             // shown in the lighter weight after the name
   strength:  "1 mg / spray",
   dose:      "2 spray / nostril",
-  frequency: "Once  · Ad lib",
+  frequency: "Once Weekly",
   volume:    "10 ml",
   filled:    "2026.12",
   tag:       "NASAL",             // small box on the right of the bar, e.g. "PRN"
