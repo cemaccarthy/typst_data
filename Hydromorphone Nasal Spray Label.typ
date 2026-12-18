@@ -38,7 +38,6 @@
 #text(size: 11pt, weight: "bold", tracking: -0.02em, med.name)#h(0.3em)#text(size: 11pt, med.form)
 #v(0.9mm)
 
-// Thick-then-thin rule, as under the poster title
 #grid(
   columns: (38%, 1fr),
   align: horizon,
@@ -60,7 +59,6 @@
   )
 })
 
-// Card body
 #block(
   width: 100%,
   stroke: (left: 0.3pt + ink, right: 0.3pt + ink, bottom: 0.3pt + ink),
