@@ -9,7 +9,7 @@
   form:      "Spray",             // shown in the lighter weight after the name
   strength:  "1 mg / spray",
   dose:      "1 spray / nostril",
-  frequency: "PRN · ",
+  frequency: "PRN",
   volume:    "10 ml",
   filled:    "2026.12",
   tag:       "NASAL",             // small box on the right of the bar, e.g. "PRN"
