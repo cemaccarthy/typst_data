@@ -10,8 +10,8 @@
   volume:    "10 ml",
   filled:    "2026.12",
   tag:       "NASAL",             // small box on the right of the bar, e.g. "PRN"
-  note:      "Shake well. Do not operate a motor vehicle while under the effects.",
-  warning:   "May trigger psychosis or mania.",
+  note:      "Shake well. Do not combine with lithium. Do not operate a motor vehicle while under the effects.",
+  warning:   "May trigger psychosis or mania if s.",
 )
 
 #let ink = black
