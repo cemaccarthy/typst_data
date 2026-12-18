@@ -11,7 +11,7 @@
   filled:    "2026.12",
   tag:       "NASAL",             // small box on the right of the bar, e.g. "PRN"
   note:      "Shake well. Do not combine with lithium. Do not operate a motor vehicle while under the effects.",
-  warning:   "May trigger psychosis or mania if susceptible.",
+  warning:   "May trigger psychosis or mania if prone.",
 )
 
 #let ink = black
