@@ -16,7 +16,7 @@
   directions: "Take 1-3 tablets by mouth as needed.",
   patient:    "Christopher MacCarthy",
   rx-number:  "292734",
-  din:        "00000000",
+  din:        "02319977",
   filled:     "2026.12.17",
   quantity:   "30",
   refills:    "2",
