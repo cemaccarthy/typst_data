@@ -4,7 +4,7 @@
 // each note is a horizontal step whose length equals its written duration.
 
 #import "@preview/typed-scores:0.7.0": score
-#set page(paper: "a4", flipped: true, margin: (x: 1.5cm, y: 1.2cm))
+#set page(paper: "a3", margin: (x: 1.5cm, y: 1.5cm))
 #set text(font: "Space Mono", size: 9pt)
 
 // Accent colours: bars 1-16 red, bars 17-32 blue
@@ -16,8 +16,8 @@
 // ---------- Melody data ----------
 // Each note is (MIDI pitch, length in sixteenths), or (MIDI pitch, length, "~")
 // when it is tied into the next note. Rests use `none` for the pitch.
-// Key: A-flat major, 4/4. Bars 7, 16 and 23 are short in the original
-// (3½, 2 and 3 beats), so their real lengths are kept.
+// Key: A-flat major, 4/4. Bars 16 and 23 are short in the score
+// (2 and 3 beats), so their real lengths are kept.
 #let r = none
 #let bars = (
   ((72, 8), (71, 2), (72, 4), (72, 2, "~")),                // 1  C  B♮ C  C~
@@ -26,7 +26,7 @@
   ((72, 16),),                                              // 4  C
   ((72, 8), (71, 2), (72, 4), (72, 2, "~")),                // 5  C  B♮ C  C~
   ((72, 16),),                                              // 6  C
-  ((71, 2), (71, 4), (69, 2, "~"), (69, 4), (68, 2)),       // 7  B♮ B♮ A♮~A G#   (3½ beats)
+  ((71, 2), (71, 4), (69, 2, "~"), (69, 4), (68, 4)),       // 7  B♮ B♮ A♮~A G#
   ((67, 8), (65, 3), (66, 1), (67, 4)),                     // 8  G  F. F# G
   ((r, 4), (68, 4), (68, 4), (67, 4)),                      // 9  –  Ab Ab G
   ((r, 4), (75, 4, "~"), (75, 2), (77, 2), (75, 4)),        // 10 –  Eb~Eb F Eb
@@ -61,20 +61,28 @@
 // ---------- Graph geometry ----------
 #let low = 60            // C4  (bottom label)
 #let high = 78           // F#5 (top label)
-#let row = 0.30cm        // one semitone
-#let unit = 0.093cm      // one sixteenth note
+#let row = 0.46cm        // one semitone
+#let graph-w = 25.3cm     // width of each graph panel
 #let names = ("C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B")
 #let gx = 1.0cm
 #let gh = (high - low) * row
 #let y(p) = (high - p) * row
 #let stroke-w = 1.6pt
 
+// Last sounding pitch before bar index b (0-based), or none
+#let last-pitch-before(b) = {
+  let found = none
+  for bar in bars.slice(0, b) { for n in bar { if n.at(0) != none { found = n.at(0) } } }
+  found
+}
+
 // One graph panel for bars first..last (1-based, inclusive)
 #let panel(first, last, c, hl) = {
   let t0 = bar-start.at(first - 1)
   let t1 = bar-start.at(last - 1) + bar-len.at(last - 1)
+  let unit = graph-w / (t1 - t0)   // one sixteenth note
   let x(t) = gx + (t - t0) * unit
-  let gw = (t1 - t0) * unit
+  let gw = graph-w
   box(width: gx + gw + 0.4cm, height: gh + 0.85cm, {
     place(dx: gx, rect(width: gw, height: gh, fill: hl, stroke: none))
 
@@ -100,14 +108,21 @@
     }
     place(line(start: (x(t1), ay - 0.34cm), end: (x(t1), ay + 0.06cm), stroke: 0.5pt))
 
-    // Contour
-    let prev = none        // previous pitch (none after a rest)
-    let tied = false       // previous note tied into this one
+    // Contour: one continuous line. A rest is a dotted line held at the
+    // last pitch, and the line carries on from panel 1 into panel 2.
+    let prev = last-pitch-before(first - 1)
+    let tied = false
     for b in range(first - 1, last) {
       let t = bar-start.at(b)
       for n in bars.at(b) {
         let (p, d) = (n.at(0), n.at(1))
-        if p != none {
+        if p == none {
+          if prev != none {
+            place(line(start: (x(t), y(prev)), end: (x(t + d), y(prev)),
+              stroke: (paint: c, thickness: 1.2pt, dash: "dotted")))
+          }
+          tied = false
+        } else {
           if prev != none and prev != p {
             place(line(start: (x(t), y(prev)), end: (x(t), y(p)), stroke: stroke-w + c))
           } else if prev == p and not tied {
@@ -115,16 +130,16 @@
             place(line(start: (x(t), y(p) - 0.12cm), end: (x(t), y(p) + 0.12cm), stroke: 0.8pt + c))
           }
           place(line(start: (x(t), y(p)), end: (x(t + d), y(p)), stroke: stroke-w + c))
+          prev = p
+          tied = n.len() > 2
         }
-        prev = p
-        tied = n.len() > 2
         t += d
       }
     }
   })
 }
 
-// ---------- Page 1: graph ----------
+// ---------- Graph ----------
 #text(size: 20pt, weight: "bold", tracking: 0.12em)[MI]
 #h(0.5em)
 #text(size: 11pt, style: "italic")[by Christopher MacCarthy]
@@ -135,23 +150,19 @@
 #v(0.3cm)
 
 #panel(1, 16, red, red-hl)
-#v(0.4cm)
+#v(0.5cm)
 #panel(17, 32, blue, blue-hl)
+#v(0.8cm)
 
-// ---------- Page 2: score (engraved with typed-scores, no images) ----------
-#pagebreak()
-#text(size: 14pt, weight: "bold", tracking: 0.12em)[MI]
-#h(0.5em)
-#text(size: 9pt, style: "italic")[by Christopher MacCarthy]
-#v(0.2cm)
+// ---------- Score (engraved with typed-scores, no images) ----------
 
 #let notation(first, bars-in) = score(
   clef: "treble",
   key: "Ab",
   time: "4/4",
   beams: true,
-  width: 118,
-  scale: 0.75,
+  width: 112,
+  scale: 0.85,
   ragged-right: false,
   first-bar-number: first,
   bars: bars-in,
@@ -164,7 +175,7 @@
   (notes: "c5:w"),
   (notes: "c5:h b4:e c5:q c5:e ~"),
   (notes: "c5:w"),
-  (partial: "7/8", notes: "b4:e b4:q a4:e ~ a4:q g#4:e"),
+  (notes: "b4:e b4:q a4:e ~ a4:q g#4:q"),
   (notes: "g4:h f4:e. f#4:s g4:q"),
   (notes: "r:q ab4 ab4 g4"),
   (notes: "r:q eb5 ~ eb5:e f5 eb5:q"),
