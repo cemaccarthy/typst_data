@@ -1,8 +1,3 @@
-// Nasal spray bottle label (10 ml glass bottle, 18 mm neck)
-// Wrap-around size: 65 x 25 mm. Pure black on white for label printers.
-// Edit the values below, then compile:
-//   typst compile --font-path fonts nasal-spray-label.typ
-
 #let med = (
   number:    "10",
   name:      "Medication",        // generic name, e.g. "Fluticasone"
