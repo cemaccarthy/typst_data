@@ -13,7 +13,7 @@
   drug:       "d-Desoxyephedrine",
   strength:   "10 mg",
   form:       "Capsules",
-  directions: "Take 1 tablet by mouth once daily in the morning.",
+  directions: "Take 1-3 capsules by mouth once daily in the morning.",
   patient:    "Patient Name",
   rx-number:  "0000000",
   din:        "00000000",
