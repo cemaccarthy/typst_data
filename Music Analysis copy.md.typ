@@ -1,130 +1,196 @@
-// Melodic contour graph of "test 2" by Christopher MacCarthy
+// Melodic contour graph of "MI" by Christopher MacCarthy
 // Same pitch-over-time model as the "In Walked Bud" graph:
 // vertical axis = every chromatic pitch, horizontal axis = time,
 // each note is a horizontal step whose length equals its written duration.
 
-#set page(paper: "a4", flipped: true, margin: (x: 1.6cm, y: 1.4cm))
 #import "@preview/typed-scores:0.7.0": score
+#set page(paper: "a4", flipped: true, margin: (x: 1.5cm, y: 1.2cm))
 #set text(font: "Space Mono", size: 9pt)
 
-// Highlight colours: phrase A (bars 1-4) blue, phrase B (bars 5-8) orange
+// Accent colours: bars 1-16 red, bars 17-32 blue
+#let red = rgb("#dc2626")
+#let red-hl = rgb("#fee2e2")
 #let blue = rgb("#2563eb")
 #let blue-hl = rgb("#dbeafe")
-#let orange = rgb("#ea580c")
-#let orange-hl = rgb("#ffedd5")
-#let phrase-color(bar) = if bar < 4 { blue } else { orange }
 
 // ---------- Melody data ----------
-// (MIDI pitch, duration in sixteenth notes). Key: E major, 2/2, half note = 100.
-// Enharmonic spellings are graphed at sounding pitch: C𝄪5 = D5, F𝄪5 = G5.
+// Each note is (MIDI pitch, length in sixteenths), or (MIDI pitch, length, "~")
+// when it is tied into the next note. Rests use `none` for the pitch.
+// Key: A-flat major, 4/4. Bars 7, 16 and 23 are short in the original
+// (3½, 2 and 3 beats), so their real lengths are kept.
+#let r = none
 #let bars = (
-  ((64, 4), (71, 4), (68, 3), (64, 1), (66, 4)),           // 1  E  B  G#. E  F#
-  ((68, 3), (71, 1), (73, 3), (76, 1), (73, 4), (71, 4)),  // 2  G#. B  C#. E  C#  B
-  ((73, 4), (73, 4), (71, 3), (76, 1), (73, 4)),           // 3  C#  C#  B. E  C#
-  ((76, 3), (80, 1), (76, 3), (75, 1), (73, 4), (71, 4)),  // 4  E. G#  E. D#  C#  B
-  ((64, 4), (71, 4), (68, 3), (64, 1), (66, 4)),           // 5  E  B  G#. E  F#
-  ((67, 3), (69, 1), (71, 3), (74, 1), (79, 4), (73, 4)),  // 6  G♮. A  B. C𝄪  F𝄪  C#
-  ((76, 4), (76, 4), (74, 3), (81, 1), (79, 4)),           // 7  E  E  D♮. A  G♮
-  ((80, 3), (78, 1), (75, 3), (81, 1), (83, 4), (80, 4)),  // 8  G#. F#  D#. A  B  G#
+  ((72, 8), (71, 2), (72, 4), (72, 2, "~")),                // 1  C  B♮ C  C~
+  ((72, 16),),                                              // 2  C
+  ((75, 8), (71, 8)),                                       // 3  Eb B♮
+  ((72, 16),),                                              // 4  C
+  ((72, 8), (71, 2), (72, 4), (72, 2, "~")),                // 5  C  B♮ C  C~
+  ((72, 16),),                                              // 6  C
+  ((71, 2), (71, 4), (69, 2, "~"), (69, 4), (68, 2)),       // 7  B♮ B♮ A♮~A G#   (3½ beats)
+  ((67, 8), (65, 3), (66, 1), (67, 4)),                     // 8  G  F. F# G
+  ((r, 4), (68, 4), (68, 4), (67, 4)),                      // 9  –  Ab Ab G
+  ((r, 4), (75, 4, "~"), (75, 2), (77, 2), (75, 4)),        // 10 –  Eb~Eb F Eb
+  ((73, 8), (73, 4), (73, 4)),                              // 11 Db Db Db
+  ((70, 12), (71, 4)),                                      // 12 Bb. B♮
+  ((72, 8), (71, 2), (72, 4), (72, 2, "~")),                // 13 C  B♮ C  C~
+  ((72, 16),),                                              // 14 C
+  ((75, 8), (71, 8)),                                       // 15 Eb B♮
+  ((72, 8),),                                               // 16 C              (2 beats)
+  ((r, 4), (63, 3), (64, 1), (65, 6), (64, 2)),             // 17 –  Eb. E♮ F. E♮
+  ((61, 2), (72, 2), (71, 2), (70, 2, "~"), (70, 8)),       // 18 Db C  Cb Bb~Bb
+  ((72, 3), (70, 1), (68, 3), (65, 1), (67, 4), (70, 4)),   // 19 C. Bb Ab. F G Bb
+  ((63, 16),),                                              // 20 Eb
+  ((r, 4), (63, 3), (64, 1), (65, 6), (63, 2)),             // 21 –  Eb. E♮ F. Eb
+  ((62, 2), (72, 2), (71, 2), (70, 2, "~"), (70, 8)),       // 22 D♮ C  Cb Bb~Bb
+  ((72, 3), (71, 1), (72, 2), (71, 4), (70, 2, "~")),       // 23 C. B♮ C B♮ Bb~ (3 beats)
+  ((70, 16),),                                              // 24 Bb
+  ((r, 3), (68, 1), (70, 3), (63, 1), (68, 2), (70, 4), (63, 2)), // 25
+  ((68, 2), (70, 2), (63, 2), (68, 2, "~"), (68, 8)),       // 26 Ab Bb Eb Ab~Ab
+  ((r, 3), (68, 1), (70, 3), (68, 1), (71, 6), (68, 2)),    // 27 –  Ab Bb. Ab Cb. Ab
+  ((71, 2), (68, 2), (70, 2), (68, 2, "~"), (68, 2), (64, 4), (63, 2, "~")), // 28 Cb Ab Bb Ab~Ab Fb Eb~
+  ((63, 4), (63, 3), (64, 1), (65, 6), (63, 2)),            // 29 Eb Eb. E♮ F. Eb
+  ((62, 2), (72, 2), (71, 2), (70, 2, "~"), (70, 8)),       // 30 D♮ C  Cb Bb~Bb
+  ((72, 3), (70, 1), (68, 3), (65, 1), (67, 4), (70, 4)),   // 31 C. Bb Ab. F G Bb
+  ((68, 8), (r, 8)),                                        // 32 Ab –
 )
-#let notes = bars.flatten().chunks(2)
+
+// Bar lengths and start times (in sixteenths)
+#let bar-len = bars.map(b => b.map(n => n.at(1)).sum())
+#let bar-start = range(bars.len()).map(i => bar-len.slice(0, i).sum(default: 0))
 
 // ---------- Graph geometry ----------
-#let low = 62            // D4  (bottom label)
-#let high = 85           // C#6 (top label)
-#let row = 0.36cm        // one semitone
-#let unit = 0.185cm      // one sixteenth note
-#let steps-per-bar = 16
-#let total = bars.len() * steps-per-bar
-#let names = ("C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B")
-
-#let gx = 1.0cm          // room for pitch labels
-#let gw = total * unit
+#let low = 60            // C4  (bottom label)
+#let high = 78           // F#5 (top label)
+#let row = 0.30cm        // one semitone
+#let unit = 0.093cm      // one sixteenth note
+#let names = ("C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B")
+#let gx = 1.0cm
 #let gh = (high - low) * row
 #let y(p) = (high - p) * row
-#let x(t) = gx + t * unit
 #let stroke-w = 1.6pt
 
-// ---------- Title ----------
-#text(size: 20pt, weight: "bold", tracking: 0.12em)[Melodic Analysis on a Theme]
+// One graph panel for bars first..last (1-based, inclusive)
+#let panel(first, last, c, hl) = {
+  let t0 = bar-start.at(first - 1)
+  let t1 = bar-start.at(last - 1) + bar-len.at(last - 1)
+  let x(t) = gx + (t - t0) * unit
+  let gw = (t1 - t0) * unit
+  box(width: gx + gw + 0.4cm, height: gh + 0.85cm, {
+    place(dx: gx, rect(width: gw, height: gh, fill: hl, stroke: none))
+
+    // Pitch axis
+    place(line(start: (gx, 0pt), end: (gx, gh), stroke: 0.6pt))
+    for p in range(low, high + 1) {
+      place(line(start: (gx - 0.08cm, y(p)), end: (gx + 0.08cm, y(p)), stroke: 0.5pt))
+      place(dy: y(p) - 0.17cm,
+        box(width: gx - 0.15cm, align(right, text(size: 6.5pt, names.at(calc.rem(p, 12))))))
+    }
+
+    // Time axis: small tick per eighth, medium per beat, tall per bar
+    let ay = gh + 0.25cm
+    place(line(start: (gx, ay), end: (gx + gw + 0.2cm, ay), stroke: 0.6pt))
+    for b in range(first - 1, last) {
+      let s = bar-start.at(b)
+      for k in range(0, bar-len.at(b), step: 2) {
+        let h = if k == 0 { 0.34cm } else if calc.rem(k, 4) == 0 { 0.16cm } else { 0.08cm }
+        place(line(start: (x(s + k), ay - h), end: (x(s + k), ay + 0.06cm), stroke: 0.5pt))
+      }
+      place(dx: x(s + bar-len.at(b) / 2) - 0.1cm, dy: ay + 0.1cm,
+        text(size: 7pt, weight: "bold", fill: c, str(b + 1)))
+    }
+    place(line(start: (x(t1), ay - 0.34cm), end: (x(t1), ay + 0.06cm), stroke: 0.5pt))
+
+    // Contour
+    let prev = none        // previous pitch (none after a rest)
+    let tied = false       // previous note tied into this one
+    for b in range(first - 1, last) {
+      let t = bar-start.at(b)
+      for n in bars.at(b) {
+        let (p, d) = (n.at(0), n.at(1))
+        if p != none {
+          if prev != none and prev != p {
+            place(line(start: (x(t), y(prev)), end: (x(t), y(p)), stroke: stroke-w + c))
+          } else if prev == p and not tied {
+            // repeated pitch: short tick marks the new attack
+            place(line(start: (x(t), y(p) - 0.12cm), end: (x(t), y(p) + 0.12cm), stroke: 0.8pt + c))
+          }
+          place(line(start: (x(t), y(p)), end: (x(t + d), y(p)), stroke: stroke-w + c))
+        }
+        prev = p
+        tied = n.len() > 2
+        t += d
+      }
+    }
+  })
+}
+
+// ---------- Page 1: graph ----------
+#text(size: 20pt, weight: "bold", tracking: 0.12em)[MI]
 #h(0.5em)
 #text(size: 11pt, style: "italic")[by Christopher MacCarthy]
 #h(1fr)
-#box(fill: blue-hl, inset: (x: 6pt, y: 3pt), radius: 3pt, text(fill: blue, size: 8pt, weight: "bold")[A · bars 1–4])
+#box(fill: red-hl, inset: (x: 6pt, y: 3pt), radius: 3pt, text(fill: red, size: 8pt, weight: "bold")[bars 1–16])
 #h(4pt)
-#box(fill: orange-hl, inset: (x: 6pt, y: 3pt), radius: 3pt, text(fill: orange, size: 8pt, weight: "bold")[B · bars 5–8])
-#v(0.2cm)
-
-#box(width: gx + gw + 0.6cm, height: gh + 0.9cm, {
-  // Phrase highlight bands behind the graph
-  place(dx: x(0), rect(width: 4 * steps-per-bar * unit, height: gh, fill: blue-hl, stroke: none))
-  place(dx: x(4 * steps-per-bar), rect(width: 4 * steps-per-bar * unit, height: gh, fill: orange-hl, stroke: none))
-
-  // Vertical (pitch) axis with a tick and name for every semitone
-  place(line(start: (gx, 0pt), end: (gx, gh), stroke: 0.6pt))
-  for p in range(low, high + 1) {
-    place(line(start: (gx - 0.08cm, y(p)), end: (gx + 0.08cm, y(p)), stroke: 0.5pt))
-    place(dx: 0pt, dy: y(p) - 0.17cm,
-      box(width: gx - 0.15cm, align(right, text(size: 6.5pt, names.at(calc.rem(p, 12))))))
-  }
-
-  // Horizontal (time) axis: small tick per sixteenth, medium per beat, tall per bar
-  let ay = gh + 0.25cm
-  place(line(start: (gx, ay), end: (gx + gw + 0.3cm, ay), stroke: 0.6pt))
-  for t in range(0, total + 1) {
-    let h = if calc.rem(t, steps-per-bar) == 0 { 0.34cm }
-            else if calc.rem(t, 4) == 0 { 0.16cm } else { 0.08cm }
-    place(line(start: (x(t), ay - h), end: (x(t), ay + 0.06cm), stroke: 0.5pt))
-  }
-  for b in range(bars.len()) {
-    place(dx: x(b * steps-per-bar + 8) - 0.1cm, dy: ay + 0.1cm, text(size: 7pt, weight: "bold", fill: phrase-color(b), str(b + 1)))
-  }
-
-  // Contour: horizontal step per note, vertical connector between notes
-  let t = 0
-  let prev = none
-  for (p, d) in notes {
-    let c = phrase-color(calc.floor(t / steps-per-bar))
-    if prev != none {
-      if prev != p {
-        place(line(start: (x(t), y(prev)), end: (x(t), y(p)), stroke: stroke-w + c))
-      } else {
-        // repeated pitch: short tick marks the new attack
-        place(line(start: (x(t), y(p) - 0.12cm), end: (x(t), y(p) + 0.12cm), stroke: 0.7pt + c))
-      }
-    }
-    place(line(start: (x(t), y(p)), end: (x(t + d), y(p)), stroke: stroke-w + c))
-    prev = p
-    t += d
-  }
-})
-
+#box(fill: blue-hl, inset: (x: 6pt, y: 3pt), radius: 3pt, text(fill: blue, size: 8pt, weight: "bold")[bars 17–32])
 #v(0.3cm)
 
-// ---------- Score (engraved with typed-scores, no images) ----------
-// Background: top half blue (bars 1-4), bottom half orange (bars 5-8)
-#let split = gradient.linear((blue-hl, 0%), (blue-hl, 50%), (orange-hl, 50%), (orange-hl, 100%), angle: 90deg)
+#panel(1, 16, red, red-hl)
+#v(0.4cm)
+#panel(17, 32, blue, blue-hl)
 
-#block(fill: split, inset: (x: 8pt, y: 6pt), radius: 4pt, width: 100%,
-  score(
-    clef: "treble",
-    key: "E",
-    time: "2/2",
-    tempo: (beat: "half", bpm: 100),
-    beams: true,
-    width: 118,
-    scale: 0.75,
-    ragged-right: false,
-    bars: (
-      (notes: "e4:q[stacc] b4[stacc] g#4:e.[s1(] e4:s[stacc s1)] f#4:q[stacc]"),
-      (notes: "g#4:e.[s1(] b4:s c#5:e. e5:s[s1)] c#5:q[stacc] b4[stacc]"),
-      (notes: "c#5:q[stacc] c#5[stacc] b4:e.[s1(] e5:s[s1)] c#5:q[stacc]"),
-      (notes: "e5:e.[s1(] g#5:s e5:e. d#5:s[s1)] c#5:q[stacc] b4[stacc]"),
-      (notes: "e4:q[stacc] b4[stacc] g#4:e.[s1(] e4:s[stacc s1)] f#4:q[stacc]"),
-      (notes: "g4:e.[s1(] a4:s b4:e. c##5:s[s1)] f##5:q[stacc] c#5[stacc]"),
-      (notes: "e5:q[stacc] e5[stacc] d5:e.[s1(] a5:s[s1)] g5:q[stacc]"),
-      (barline: (right: "repeat-end"),
-       notes: "g#5:e.[s1(] f#5:s d#5:e. a5:s[s1)] b5:q[stacc] g#5[stacc]"),
-    ),
-  ),
+// ---------- Page 2: score (engraved with typed-scores, no images) ----------
+#pagebreak()
+#text(size: 14pt, weight: "bold", tracking: 0.12em)[MI]
+#h(0.5em)
+#text(size: 9pt, style: "italic")[by Christopher MacCarthy]
+#v(0.2cm)
+
+#let notation(first, bars-in) = score(
+  clef: "treble",
+  key: "Ab",
+  time: "4/4",
+  beams: true,
+  width: 118,
+  scale: 0.75,
+  ragged-right: false,
+  first-bar-number: first,
+  bars: bars-in,
 )
+
+#block(fill: red-hl, inset: (x: 8pt, y: 6pt), radius: 4pt, width: 100%, notation(1, (
+  (notes: "c5:h b4:e c5:q c5:e ~"),
+  (barline: (right: "double"), notes: "c5:w"),
+  (notes: "eb5:h b4:h"),
+  (notes: "c5:w"),
+  (notes: "c5:h b4:e c5:q c5:e ~"),
+  (notes: "c5:w"),
+  (partial: "7/8", notes: "b4:e b4:q a4:e ~ a4:q g#4:e"),
+  (notes: "g4:h f4:e. f#4:s g4:q"),
+  (notes: "r:q ab4 ab4 g4"),
+  (notes: "r:q eb5 ~ eb5:e f5 eb5:q"),
+  (notes: "db5:h db5:q db5"),
+  (notes: "bb4:h. b4:q"),
+  (notes: "c5:h b4:e c5:q c5:e ~"),
+  (notes: "c5:w"),
+  (notes: "eb5:h b4:h"),
+  (partial: "2/4", notes: "c5:h"),
+)))
+#v(-0.1cm)
+#block(fill: blue-hl, inset: (x: 8pt, y: 6pt), radius: 4pt, width: 100%, notation(17, (
+  (notes: "r:q eb4:e. e4:s f4:q. e4:e"),
+  (notes: "db4:e - c5 - cb5 - bb4 ~ bb4:h"),
+  (notes: "c5:e. bb4:s ab4:e. f4:s g4:q bb4"),
+  (notes: "eb4:w"),
+  (notes: "r:q eb4:e. e4:s f4:q. eb4:e"),
+  (notes: "d4:e - c5 - cb5 - bb4 ~ bb4:h"),
+  (partial: "3/4", notes: "c5:e. b4:s c5:e b4:q bb4:e ~"),
+  (notes: "bb4:w"),
+  (notes: "r:e. ab4:s bb4:e. eb4:s ab4:e bb4:q eb4:e"),
+  (notes: "ab4:e - bb4 - eb4 - ab4 ~ ab4:h"),
+  (notes: "r:e. ab4:s bb4:e. ab4:s cb5:q. ab4:e"),
+  (notes: "cb5:e - ab4 - bb4 - ab4 ~ ab4 fb4:q eb4:e ~"),
+  (notes: "eb4:q eb4:e. e4:s f4:q. eb4:e"),
+  (notes: "d4:e - c5 - cb5 - bb4 ~ bb4:h"),
+  (notes: "c5:e. bb4:s ab4:e. f4:s g4:q bb4"),
+  (barline: (right: "double"), notes: "ab4:h r:h"),
+)))
