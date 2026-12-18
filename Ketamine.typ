@@ -10,7 +10,7 @@
   volume:    "10 ml",
   filled:    "2026.12",
   tag:       "NASAL",             // small box on the right of the bar, e.g. "PRN"
-  note:      "Adminster 2 sprays, then wait ten minutes. Repeat 2 more times. May Cause ",
+  note:      "Adminster 2 sprays, then wait ten minutes. Repeat 2 more times. May Cause Drowsiness and dissociation. Do not operate ",
   warning:   "May cause dependence and addiction",
 )
 
