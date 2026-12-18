@@ -4,7 +4,7 @@
 #let med = (
   name:      "Ketamine",        // generic name, e.g. "Fluticasone"
   form:      "HCl",             // shown in the lighter weight after the name
-  strength:  "1 mg / spray",
+  strength:  "20 mg / spray",
   dose:      "2 spray / nostril × ",
   frequency: "Once Weekly",
   volume:    "10 ml",
