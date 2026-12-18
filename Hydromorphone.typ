@@ -2,16 +2,16 @@
 // Wrap-around size: 65 x 25 mm. Pure black on white for label printers.
 
 #let med = (
-  number:    " ",
-  name:      "Hydromorphone",        // generic name, e.g. "Fluticasone"
-  form:      "HCl",             // shown in the lighter weight after the name
-  strength:  "1 mg / spray",
-  dose:      "2 spray / nostril",
-  frequency: "PRN",
+  name:      "Medication",        // generic name, e.g. "Fluticasone"
+  form:      "Spray",             // shown in the lighter weight after the name
+  strength:  "50 mcg / spray",
+  dose:      "1 spray / nostril",
+  frequency: "Once daily · 08:00",
   volume:    "10 ml",
   filled:    "2026.12",
   tag:       "NASAL",             // small box on the right of the bar, e.g. "PRN"
-  note:      "Shake well before use. May cause drowsiness. Avoid alcohol and other sedatives. Do not drive a motor vehicle after administering.",
+  note:      "Prime 3× before first use. Shake well.",
+  warning:   "May cause dependence and addiction",
 )
 
 #let ink = black
