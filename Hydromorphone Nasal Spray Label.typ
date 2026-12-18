@@ -34,7 +34,6 @@
 #meta[#med.filled #h(0.6em) \/\/ #h(0.6em) #med.volume #h(0.6em) \/\/ #h(0.6em) Intranasal]
 #v(1.2mm)
 
-// Title: bold name + regular form, like "Medication Profile"
 #text(size: 11pt, weight: "bold", tracking: -0.02em, med.name)#h(0.3em)#text(size: 11pt, med.form)
 #v(0.9mm)
 
