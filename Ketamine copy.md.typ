@@ -10,7 +10,7 @@
   volume:    "10 ml",
   filled:    "2026.12",
   tag:       "NASAL",             // small box on the right of the bar, e.g. "PRN"
-  note:      "Shake wDo not operate a motor vehicle while under the effects.",
+  note:      "Shake well. Do not operate a motor vehicle while under the effects.",
   warning:   "May trigger psychosis or mania.",
 )
 
