@@ -24,13 +24,11 @@
 #set block(spacing: 0pt)
 
 // Tracked small-caps label, as in the poster's field labels
-#let lbl(body) = text(size: 3.6pt, weight: "bold", tracking: 0.12em, upper(body))
-// Wide-tracked meta line, as in the poster's top line
+#let lbl(body) = text(size: 3.6pt, weight: "bold", tracking: 0.12em, upper
 #let meta(body) = text(size: 3.8pt, tracking: 0.28em, upper(body))
 
 #let field(label, value) = stack(spacing: 0.55mm, lbl(label), text(size: 5pt, value))
 
-// Top meta line
 #meta[#med.filled #h(0.6em) \/\/ #h(0.6em) #med.volume #h(0.6em) \/\/ #h(0.6em) Intranasal]
 #v(1.2mm)
 
