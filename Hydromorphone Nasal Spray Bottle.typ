@@ -4,7 +4,7 @@
 //   typst compile --font-path fonts nasal-spray-label.typ
 
 #let med = (
-  number:    "100",
+  number:    "10",
   name:      "Hydromorphone",        // generic name, e.g. "Fluticasone"
   form:      "Spray",             // shown in the lighter weight after the name
   strength:  "50 mcg / spray",
