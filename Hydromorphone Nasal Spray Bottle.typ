@@ -13,7 +13,7 @@
   volume:    "10 ml",
   filled:    "2026.12",
   tag:       "NASAL",             // small box on the right of the bar, e.g. "PRN"
-  note:      "Shake well before use. May cause drowsiness. Avoid alcohol and ",
+  note:      "Shake well before use. May cause drowsiness. Avoid alcohol and other sedatives",
 )
 
 #let ink = black
