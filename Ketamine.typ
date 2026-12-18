@@ -10,7 +10,7 @@
   volume:    "10 ml",
   filled:    "2026.12",
   tag:       "NASAL",             // small box on the right of the bar, e.g. "PRN"
-  note:      "Adminster 2 sprays, then wait t.",
+  note:      "Adminster 2 sprays, then wait ten minutes. R",
   warning:   "May cause dependence and addiction",
 )
 
