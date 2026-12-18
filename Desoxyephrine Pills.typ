@@ -12,7 +12,7 @@
 #let rx = (
   drug:       "d-Desoxyephedrine",
   strength:   "10 mg",
-  form:       "Tablets",
+  form:       "Capsules",
   directions: "Take 1 tablet by mouth once daily in the morning.",
   patient:    "Patient Name",
   rx-number:  "0000000",
