@@ -5,8 +5,8 @@
   name:      "Ketamine",        // generic name, e.g. "Fluticasone"
   form:      "HCl",             // shown in the lighter weight after the name
   strength:  "20 mg / spray",
-  dose:      "6 spray / nostril",
-  frequency: "Weekly",
+  dose:      "6 sprays / nostril",
+  frequency: "Once Weekly",
   volume:    "10 ml",
   filled:    "2026.12",
   tag:       "NASAL",             // small box on the right of the bar, e.g. "PRN"
