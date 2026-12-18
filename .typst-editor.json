@@ -11,9 +11,9 @@
   "Calendar 3.typ": -24,
   "Calendar 4.typ": -25,
   "Chem 2.typ": -18,
+  "Dextromethamphetamine.typ": -42,
   "Hydromorphone.typ": -38,
   "Intorn'ad una fonte, in pratello.typ": -17,
-  "Ketamine copy.md.typ": -42,
   "Ketamine.typ": -39,
   "Medication Profile.typ": -32,
   "Nasal Spray Bottle Template.typ": -36,
@@ -77,6 +77,10 @@
    1797158876,
    1797158877
   ],
+  "Dextromethamphetamine.typ": [
+   1797571356,
+   1797571378
+  ],
   "Hydromorphone.typ": [
    1797569676,
    1797570288
@@ -84,10 +88,6 @@
   "Intorn'ad una fonte, in pratello.typ": [
    1797154616,
    1797156303
-  ],
-  "Ketamine copy.md.typ": [
-   1797571356,
-   1797571356
   ],
   "Ketamine.typ": [
    1797569915,
