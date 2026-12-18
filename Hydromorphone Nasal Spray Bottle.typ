@@ -7,7 +7,7 @@
   number:    "10",
   name:      "Hydromorphone",        // generic name, e.g. "Fluticasone"
   form:      "Spray",             // shown in the lighter weight after the name
-  strength:  "1 / spray",
+  strength:  "1 mg / spray",
   dose:      "1 spray / nostril",
   frequency: "Once daily · 08:00",
   volume:    "10 ml",
