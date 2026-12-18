@@ -22,8 +22,8 @@
   refills:    "2",
   prescriber: "Christopher MacCarthy",
   use-by:     "2027.12",
-  pharmacy:   "Pharmacy Name",
-  address:    "123 Street · City, BC",
+  pharmacy:   "MacCarthy Pharmaceuticals",
+  address:    "1 · City, BC",
   phone:      "000-000-0000",
   note:       "Keep out of reach of children. Store at room temperature.",
   warning:    "May cause dependence and addiction",   // set to none to hide the box
