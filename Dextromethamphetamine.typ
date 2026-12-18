@@ -2,7 +2,7 @@
 // Wrap-around size: 65 x 25 mm. Pure black on white for label printers.
 
 #let med = (
-  name:      "Keta",        // generic name, e.g. "Fluticasone"
+  name:      "Dextrometh",        // generic name, e.g. "Fluticasone"
   form:      "HCl",             // shown in the lighter weight after the name
   strength:  "20 mg / spray",
   dose:      "6 sprays / nostril",
