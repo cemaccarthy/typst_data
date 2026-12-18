@@ -18,7 +18,7 @@
 // (MIDI pitch, duration in sixteenth notes). Key: E major, 2/2, half note = 100.
 // Enharmonic spellings are graphed at sounding pitch: C𝄪5 = D5, F𝄪5 = G5.
 #let bars = (
-  ((64, 4), (71, 4), (68, 3), (64, 1), (66, 4)),           // 1  E  B  G#. E  F#
+  ((50, 4), (71, 4), (68, 3), (64, 1), (66, 4)),           // 1  E  B  G#. E  F#
   ((68, 3), (71, 1), (73, 3), (76, 1), (73, 4), (71, 4)),  // 2  G#. B  C#. E  C#  B
   ((73, 4), (73, 4), (71, 3), (76, 1), (73, 4)),           // 3  C#  C#  B. E  C#
   ((76, 3), (80, 1), (76, 3), (75, 1), (73, 4), (71, 4)),  // 4  E. G#  E. D#  C#  B
