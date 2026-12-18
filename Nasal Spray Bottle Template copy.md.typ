@@ -5,7 +5,7 @@
 
 #let med = (
   number:    "10",
-  name:      "",        // generic name, e.g. "Fluticasone"
+  name:      "2-CB",        // generic name, e.g. "Fluticasone"
   form:      "Spray",             // shown in the lighter weight after the name
   strength:  "50 mcg / spray",
   dose:      "1 spray / nostril",
