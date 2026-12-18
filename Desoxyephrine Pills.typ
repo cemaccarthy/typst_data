@@ -14,7 +14,7 @@
   strength:   "10 mg",
   form:       "Capsules",
   directions: "Take 1-3 capsules by mouth as needed.",
-  patient:    "Pat",
+  patient:    "Christopher MacCarthy",
   rx-number:  "0000000",
   din:        "00000000",
   filled:     "2026.12.17",
