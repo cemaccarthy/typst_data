@@ -25,7 +25,7 @@
   pharmacy:   "MacCarthy Pharmaceuticals",
   address:    "26909 33 Avenue · Aldergrove, BC",
   phone:      "604-308-3634",
-  note:       "Keep out of reach of children. Store at room temperature. May cause drowsiness. Do not operate ",
+  note:       "Keep out of reach of children. Store at room temperature. May cause drowsiness. Do not operate motor vehicles while ov=",
   warning:    "May cause dependence and addiction",   // set to none to hide the box
 )
 
