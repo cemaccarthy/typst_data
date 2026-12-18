@@ -20,7 +20,7 @@
   filled:     "2026.12.17",
   quantity:   "30",
   refills:    "2",
-  prescriber: "Dr. Prescriber",
+  prescriber: "Christ",
   use-by:     "2027.12",
   pharmacy:   "Pharmacy Name",
   address:    "123 Street · City, BC",
