@@ -32,7 +32,7 @@
 #place(top + right, block(
   width: 19mm,
   stroke: 0.3pt + ink,
-  inset: (x: 1mm, y: 1mm),
+  inset: (x: 1mm, y: 0.3mm),
   {
     set par(leading: 0.3em)
     block(fill: ink, inset: (x: 0.6mm, y: 0.35mm),
