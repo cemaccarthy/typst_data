@@ -11,8 +11,8 @@
 
 #let rx = (
   drug:       "Oxycodone HCl",
-  strength:   "10 mg",
-  form:       "Capsules",
+  strength:   "5 mg",
+  form:       "Tablets",
   directions: "Take 1-3 capsules by mouth as needed.",
   patient:    "Christopher MacCarthy",
   rx-number:  "828571",
