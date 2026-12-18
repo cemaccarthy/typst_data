@@ -3,7 +3,7 @@
 
 #let med = (
   name:      "Desoxyephedrine",        // generic name, e.g. "Fluticasone"
-  form:      " ",             // shown in the lighter weight after the name
+  form:      "HC;",             // shown in the lighter weight after the name
   strength:  "20 mg / spray",
   dose:      "6 sprays / nostril",
   frequency: "Once Weekly",
