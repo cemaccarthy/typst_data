@@ -77,4 +77,95 @@
 #set page(paper: "a4", margin: (x: 15mm, top: 15mm, bottom: 13mm))
 #set text(font: "Space Mono", size: 10.5pt, fill: body)
 #set par(leading: .5em)
-#set table(stroke: .6pt + rule, inset: (x: 8pt, y: 11.5pt), fill: (x, y) => if y > 0 {
+#set table(stroke: .6pt + rule, inset: (x: 8pt, y: 11.5pt), fill: (x, y) => if y > 0 { dots })
+
+#let masthead(kicker, bold, light, ..keys) = [
+  #text(size: 8pt, tracking: 1.4pt, fill: muted, kicker)
+  #v(-5pt)
+  #text(size: 30pt, fill: navy, weight: "bold", bold) #text(size: 30pt, fill: steel, light)
+  #v(-13pt)
+  #align(right, text(size: 8pt, fill: muted, keys.pos().map(k => key(..k)).join(h(14pt))))
+  #v(-3pt)
+  #line(length: 100%, stroke: .6pt + navy)
+  #v(-9.6pt)
+  #line(length: 22%, stroke: 2.4pt + steel)
+]
+
+#masthead([SURREY, BC \/\/ ONE BEDROOM \/\/ ALL AMOUNTS IN CAD], "Rent", "Budget",
+  (green, "Income"), (orange, "Deductions"), (red, "Rent"), (blue, "Left after rent"))
+
+#title[Monthly budget]
+#table(
+  columns: (28pt, 1.3fr, 1.6fr, 80pt, 84pt),
+  align: (x, y) => horizon + if x == 0 { center } else if x > 2 { right } else { left },
+  head("#", "Item", "How it works out", "Month", "Year"),
+  [01], chip(green)[Monthly income], [Fixed amount], money(monthly-income), money(monthly-income * 12),
+  [02], chip(green)[Job pay], [#hours-per-week h/week × \$#hourly-wage], money(job), money(job * 12),
+  [03], chip(orange)[CPP and EI], [Estimate, off job pay], money(-cpp-ei), money(-cpp-ei * 12),
+  ..total([04], [Take-home], [01 + 02 − 03], money(take-home), money(take-home * 12)),
+  [05], chip(red)[Rent], [One bedroom, Surrey], money(-rent), money(-rent * 12),
+  ..total([06], chip(blue)[Left after rent], [04 − 05], money(left-over), money(left-over * 12)),
+)
+
+#title[Where take-home goes]
+#let seg(c, t, n) = block(width: 100%, height: 42pt, fill: c.tint, stroke: (left: 3pt + c.bar), inset: (x: 9pt),
+  align(horizon, text(fill: c.text)[*#t* #h(1fr) #money(n) #h(4pt) *#pct(n / take-home)*]))
+#pad(left: 1.5pt, grid(columns: (rent * 1fr, left-over * 1fr), column-gutter: 3pt, seg(red, "Rent", rent), seg(blue, "Left after rent", left-over)))
+
+#title[How much rent can we afford?]
+#let shares = (.3, .4, .6)
+#let row(share) = ([#pct(share) of take-home], money(take-home * share), money(take-home * (1 - share)), money(take-home * (1 - share) * 12 / 52))
+#table(
+  columns: (1.6fr, 1fr, 1fr, 1fr),
+  align: (x, y) => horizon + if x > 0 { right } else { left },
+  head("Rent share", "Rent", "Left / month", "Left / week"),
+  ..shares.filter(s => s <= rent / take-home).map(row).flatten(),
+  ..(chip(red)[Our estimate, #pct(rent / take-home)], money(rent), money(left-over), money(left-over * 12 / 52)).map(x => table.cell(fill: mesh, text(weight: "bold", fill: navy, x))),
+  ..shares.filter(s => s > rent / take-home).map(row).flatten(),
+)
+
+#title[Left after rent, split up]
+#let stat(t, n) = block(width: 100%, stroke: .6pt + rule, fill: dots, inset: 10pt)[
+  #text(size: 8pt, fill: muted, t) \
+  #v(-1pt)
+  #text(size: 20pt, weight: "bold", fill: steel, money(n))]
+#grid(columns: (1fr,) * 3, gutter: 8pt,
+  stat("Each person, per month", left-over / 2), stat("Both, per week", left-over * 12 / 52), stat("Each person, per week", left-over * 6 / 52))
+
+#v(1fr)
+#text(size: 8pt, fill: muted)[A month is counted as 52 ÷ 12 weeks. Amounts are rounded to the nearest dollar.]
+
+// ---------- Page 2 ----------
+#pagebreak()
+#masthead([TWO PEOPLE \/\/ ESTIMATES \/\/ ALL AMOUNTS IN CAD], "Living", "Costs",
+  (orange, "Food and utilities"), (green, "Household"), (blue, "Left over"))
+
+#let n2(n) = if n < 10 { "0" + str(n) } else { str(n) }
+#let item(c, n, x) = (n2(n), chip(c, x.at(0)), x.at(2, default: ""), money(x.at(1)), money(x.at(1) * 12))
+#let f = food-utilities.len()
+#let t = f + household.len()
+
+#title[Monthly cost for two]
+#table(
+  columns: (28pt, 1.4fr, 1.5fr, 80pt, 84pt),
+  align: (x, y) => horizon + if x == 0 { center } else if x > 2 { right } else { left },
+  head("#", "Item", "Details", "Month", "Year"),
+  ..food-utilities.enumerate(start: 1).map(((i, x)) => item(orange, i, x)).flatten(),
+  ..total(n2(f + 1), "Food and utilities", "01 to " + n2(f), money(food-total), money(food-total * 12)),
+  ..household.enumerate(start: f + 2).map(((i, x)) => item(green, i, x)).flatten(),
+  ..total(n2(t + 2), "Total", n2(f + 1) + " to " + n2(t + 1), money(costs), money(costs * 12)),
+  ..total(n2(t + 3), chip(blue)[Left over], money(left-over) + " − " + n2(t + 2), money(final), money(final * 12)),
+)
+
+#title[Where all the take-home goes]
+#let seg3(c, t, n) = block(width: 100%, fill: c.tint, stroke: (left: 3pt + c.bar), inset: (x: 9pt, y: 11pt),
+  text(fill: c.text)[*#t* \ #money(n) #h(3pt) *#pct(n / take-home)*])
+#pad(left: 1.5pt, grid(columns: (rent * 1fr, costs * 1fr, final * 1fr), column-gutter: 3pt,
+  seg3(red, "Rent", rent), seg3(orange, "Living costs", costs), seg3(blue, "Left over", final)))
+
+#title[Left over, split up]
+#grid(columns: (1fr,) * 3, gutter: 8pt,
+  stat("Each person, per month", final / 2), stat("Both, per week", final * 12 / 52), stat("Each person, per week", final * 6 / 52))
+
+#v(1fr)
+#text(size: 8pt, fill: muted)[Left over is what remains of #money(take-home) take-home pay after rent and living costs.]
