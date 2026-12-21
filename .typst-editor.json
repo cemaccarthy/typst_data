@@ -32,6 +32,7 @@
   "apartment 5.typ": -52,
   "apartment 6.typ": -53,
   "apartment 7.typ": -54,
+  "apartment summary.typ": -55,
   "bri and chris apparment 2.typ": -49,
   "calendar.typ": -5,
   "chem.typ": -6,
@@ -171,6 +172,10 @@
   "apartment 7.typ": [
    1797859588,
    1797859591
+  ],
+  "apartment summary.typ": [
+   1797860286,
+   1797860287
   ],
   "bri and chris apparment 2.typ": [
    1797858851,
